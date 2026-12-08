@@ -1,0 +1,97 @@
+import { MediaSourceError } from './product-media'
+import type { ProductMedia, ProductVideoSource } from './product-media'
+import { asRecord, fetchCdn, getBasketHost, getOriginRoutes, readCdnJson, readCdnText } from './wildberries-cdn'
+
+const videoQualities = ['2160p', '1440p', '1080p', '720p', '480p', '360p'] as const
+
+async function getCard(article: string, signal?: AbortSignal) {
+  const id = Number(article)
+  if (!/^\d+$/.test(article) || !Number.isSafeInteger(id) || id <= 0) {
+    throw new MediaSourceError('not-found')
+  }
+
+  const origin = await getOriginRoutes(signal)
+  const volume = Math.floor(id / 100_000)
+  const part = Math.floor(id / 1_000)
+  const host = getBasketHost(origin, 'mediabasket_route_map', volume)
+  if (!host) {
+    throw new MediaSourceError('not-found')
+  }
+
+  const baseUrl = `https://${host}/vol${volume}/part${part}/${id}`
+  const response = await fetchCdn(`${baseUrl}/info/ru/card.json`, signal)
+  if (response.status === 404) {
+    throw new MediaSourceError('not-found')
+  }
+  if (!response.ok) {
+    throw new MediaSourceError('source-unavailable')
+  }
+
+  const card = asRecord(await readCdnJson(response, signal))
+  if (card?.nm_id !== id) {
+    throw new MediaSourceError('source-unavailable')
+  }
+
+  // WB omits individual media fields when the product has no media of that type.
+  const media = card.media === undefined ? {} : asRecord(card.media)
+  const photoCount = media?.photo_count ?? 0
+  const hasVideo = media?.has_video ?? false
+
+  if (
+    !media ||
+    typeof photoCount !== 'number' || !Number.isSafeInteger(photoCount) || photoCount < 0 ||
+    typeof hasVideo !== 'boolean'
+  ) {
+    throw new MediaSourceError('source-unavailable')
+  }
+
+  const bestQuality = new Set(
+    Array.isArray(media.best_qualities_photos) ? media.best_qualities_photos : [],
+  )
+  return { id, origin, baseUrl, photoCount, hasVideo, bestQuality }
+}
+
+export async function getProductMedia(article: string, signal?: AbortSignal): Promise<ProductMedia> {
+  const { baseUrl, photoCount, hasVideo, bestQuality } = await getCard(article, signal)
+
+  const photos = Array.from({ length: photoCount }, (_, index) => {
+    const id = String(index + 1)
+    const downloadSize = bestQuality.has(index + 1) ? 'hq' : 'big'
+    return {
+      id,
+      previewUrl: `${baseUrl}/images/c246x328/${id}.webp`,
+      downloadUrl: `${baseUrl}/images/${downloadSize}/${id}.webp`,
+    }
+  })
+
+  return { photos, hasVideo }
+}
+
+export async function getProductVideoSource(
+  article: string,
+  signal?: AbortSignal,
+): Promise<ProductVideoSource | null> {
+  const { id, origin, hasVideo } = await getCard(article, signal)
+  if (!hasVideo) return null
+
+  const volume = id % 144
+  const part = Math.floor(id / 10_000)
+  const host = getBasketHost(origin, 'videonme_route_map', volume)
+  if (!host) {
+    throw new MediaSourceError('source-unavailable')
+  }
+
+  for (const quality of videoQualities) {
+    const playlistUrl = `https://${host}/vol${volume}/part${part}/${id}/hls/${quality}/index.m3u8`
+    const response = await fetchCdn(playlistUrl, signal)
+    if (response.status === 404) continue
+    if (!response.ok || !(await readCdnText(response, signal)).startsWith('#EXTM3U')) {
+      throw new MediaSourceError('source-unavailable')
+    }
+
+    return { playlistUrl, quality }
+  }
+
+  // A flagged video with no accessible playlist is an upstream error.
+  throw new MediaSourceError('source-unavailable')
+}

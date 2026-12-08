@@ -27,14 +27,5 @@ export interface ProductVideoSource {
 /** Карточка не найдена или CDN недоступен. */
 export type MediaSourceErrorCode = 'not-found' | 'source-unavailable'
 
-/** Ошибка получения медиа. */
-export class MediaSourceError extends Error {
-  /**
-   * @param code Код ошибки.
-   * @param options Причина ошибки, если известна.
-   */
-  constructor(/** Код ошибки. */ readonly code: MediaSourceErrorCode, options?: ErrorOptions) {
-    super(code, options)
-    this.name = 'MediaSourceError'
-  }
-}
+/** Ключи таблиц корзин фото и видео. */
+export type RouteMap = 'mediabasket_route_map' | 'videonme_route_map'

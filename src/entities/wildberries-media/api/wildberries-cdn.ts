@@ -1,10 +1,8 @@
 import { apiClient, ApiTransportError } from '@/shared/api'
 
 import { BASKET_HOST_PATTERN, UPSTREAMS_URL } from './constants'
-import { MediaSourceError } from './product-media'
-
-/** Ключи таблиц корзин фото и видео. */
-type RouteMap = 'mediabasket_route_map' | 'videonme_route_map'
+import { MediaSourceError } from './media-source-error'
+import type { RouteMap } from './types'
 
 /**
  * Возвращает объект или undefined.

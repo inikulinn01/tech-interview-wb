@@ -12,8 +12,8 @@ import {
   VIDEO_QUALITIES,
   VIDEO_VOLUME_COUNT,
 } from './constants'
-import { MediaSourceError } from './product-media'
-import type { ProductMedia, ProductVideoSource } from './product-media'
+import { MediaSourceError } from './media-source-error'
+import type { ProductMedia, ProductVideoSource } from './types'
 import { asRecord, getBasketHost, getOriginRoutes, rethrowMediaError } from './wildberries-cdn'
 
 /**

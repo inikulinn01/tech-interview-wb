@@ -9,6 +9,7 @@ description: Develop and review the Tech Interview WB frontend. Use for routes, 
 - Give each FSD slice and independently imported shared module a public entry point (`index.ts`). Import across layers downward via the public entry point and the `@/` alias. Keep entry points at the slice or shared module boundary. Use relative imports for nested implementation modules within that boundary.
 - Add brief JSDoc to interfaces, type aliases, their fields, functions, methods, and named static constants. Document each named function or method parameter with `@param` and describe its purpose in a few words.
 - Write code comments and JSDoc in Russian.
+- Put interfaces and type aliases in a dedicated `types.ts` at the module boundary. Keep functions, runtime classes, and values in implementation files. Re-export public types with `export type` from the existing entry point.
 - Name fixed values `SCREAMING_SNAKE_CASE`. Group static configuration, regular expressions, and lists of supported values in a nearby `constants.ts`. Use camelCase for variables computed at runtime.
 - Keep single-screen business logic in the page and add domain layers as responsibilities emerge.
 - Define each React component in its own file. Keep each component file at 300 lines or fewer. Split larger components into focused components in separate files.

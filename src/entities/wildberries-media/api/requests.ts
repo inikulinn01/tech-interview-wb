@@ -2,6 +2,7 @@ import { apiClient } from '@/shared/api';
 
 import {
   HLS_HEADER,
+  PHOTO_FILE_EXTENSION,
   PHOTO_FULL_SIZE,
   PHOTO_HQ_SIZE,
   PHOTO_PART_SIZE,
@@ -14,7 +15,7 @@ import {
 import { normalizeArticle } from '../lib/normalize-article';
 import { asRecord, getBasketHost, getOriginRoutes, rethrowMediaError } from '../lib/wildberries-cdn';
 import { MediaSourceError } from '../model/media-source-error';
-import type { ProductMedia, ProductVideoSource } from '../model/types';
+import type { MediaPhoto, ProductMedia, ProductVideoSource } from '../model/types';
 
 /**
  * Загружает метаданные карточки из CDN.
@@ -88,6 +89,22 @@ export async function getProductMedia(article: string, signal?: AbortSignal): Pr
   });
 
   return { photos, hasVideo };
+}
+
+/**
+ * Загружает байты фотографии в лучшем доступном размере.
+ * @param photo Фотография с URL скачивания.
+ * @param signal Сигнал отмены запроса.
+ */
+export async function getOriginalPhoto(photo: MediaPhoto, signal: AbortSignal) {
+  const response = await apiClient.request(photo.downloadUrl, { signal });
+  if (!response.ok) {
+    throw new Error('Не удалось скачать оригинал.');
+  }
+
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  signal.throwIfAborted();
+  return { bytes, extension: PHOTO_FILE_EXTENSION };
 }
 
 /**

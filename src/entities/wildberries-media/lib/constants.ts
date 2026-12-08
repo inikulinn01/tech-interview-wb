@@ -28,6 +28,9 @@ export const PHOTO_HQ_SIZE = 'hq';
 /** Каталог полноразмерных фото. */
 export const PHOTO_FULL_SIZE = 'big';
 
+/** Расширение полноразмерных фотографий CDN. */
+export const PHOTO_FILE_EXTENSION = 'webp';
+
 /** Заголовок HLS-плейлиста. */
 export const HLS_HEADER = '#EXTM3U';
 

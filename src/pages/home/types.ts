@@ -26,24 +26,6 @@ export interface MediaGalleryDialogProps {
   onClose: () => void;
 }
 
-/** Свойства кнопки скачивания ZIP с фотографиями. */
-export interface PhotoZipDownloadProps {
-  /** Артикул открытой карточки. */
-  article: string;
-  /** Фотографии в порядке карточки. */
-  photos: readonly MediaPhoto[];
-  /** Идентификаторы выбранных фотографий. */
-  selectedIds: readonly string[];
-}
-
-/** Ход загрузки файлов для ZIP. */
-export interface PhotoZipProgress {
-  /** Количество полученных файлов. */
-  loaded: number;
-  /** Количество файлов в выбранном наборе. */
-  total: number;
-}
-
 /** Свойства галереи карточки. */
 export interface MediaGalleryProps {
   /** Артикул открытой карточки. */

@@ -1,26 +1,9 @@
 import { zipSync } from 'fflate';
 import { saveFile as saveBrowserFile } from '@/shared/lib/save-file';
 
-/** Фотография из карточки товара. */
-interface Photo {
-  id: string;
-}
+import { PHOTO_ZIP_CONCURRENCY } from '../constants';
 
-/** Исходный файл фотографии для добавления в ZIP. */
-interface PhotoFile {
-  /** Байты оригинального файла. */
-  bytes: Uint8Array;
-  /** Расширение файла без точки. */
-  extension: string;
-}
-
-/** Зависимости для загрузки фото и сохранения архива. */
-interface PhotoZipOptions {
-  /** Загружает оригинал фотографии по артикулу и ID. */
-  loadPhoto: (article: string, photoId: string) => Promise<PhotoFile>;
-  /** Сохраняет архив. По умолчанию запускает скачивание в браузере. */
-  saveFile?: (file: Blob, filename: string) => void;
-}
+import type { Photo, PhotoZipOptions } from '../model/types';
 
 /**
  * Создаёт обработчик скачивания выбранных фотографий в одном ZIP.
@@ -43,17 +26,29 @@ export function createPhotoZipDownload({
     selectedPhotos: readonly { id: string; position: number; }[],
   ) {
     const files: Record<string, Uint8Array> = {};
-    for (const { id, position } of selectedPhotos) {
-      try {
-        const { bytes, extension } = await loadPhoto(article, id);
+    const controller = new AbortController();
+    const { signal } = controller;
+    for (let offset = 0; offset < selectedPhotos.length; offset += PHOTO_ZIP_CONCURRENCY) {
+      const batch = selectedPhotos.slice(offset, offset + PHOTO_ZIP_CONCURRENCY);
+      const results = await Promise.allSettled(batch.map(async ({ id, position }) => {
+        try {
+          const { bytes, extension } = await loadPhoto(article, id, signal);
 
-        if (bytes.length === 0 || !/^[a-z0-9]+$/i.test(extension)) {
-          throw new Error('Некорректные данные фотографии.');
+          if (bytes.length === 0 || !/^[a-z0-9]+$/i.test(extension)) {
+            throw new Error('Некорректные данные фотографии.');
+          }
+
+          return { name: `photo-${position}.${extension}`, bytes };
+        } catch (cause) {
+          controller.abort(new Error(`Не удалось загрузить фото №${position}. Попробуйте ещё раз.`, { cause }));
+          throw cause;
         }
+      }));
 
-        files[`photo-${position}.${extension}`] = bytes;
-      } catch (cause) {
-        throw new Error(`Не удалось загрузить фото №${position}. Попробуйте ещё раз.`, { cause });
+      signal.throwIfAborted();
+      for (const result of results) {
+        if (result.status === 'rejected') throw result.reason;
+        files[result.value.name] = result.value.bytes;
       }
     }
 

@@ -1,4 +1,4 @@
-export { getProductMedia, getProductVideoSource } from './api/requests';
+export { getOriginalPhoto, getProductMedia, getProductVideoSource } from './api/requests';
 export { MediaSourceError } from './model/media-source-error';
 export type {
   MediaPhoto,

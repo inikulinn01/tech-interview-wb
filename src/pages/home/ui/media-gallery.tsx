@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
+import { PhotoZipDownload } from '@/features/download-product-photos';
 import { Checkbox } from '@/shared/ui/checkbox';
 
 import type { MediaGalleryProps } from '../types';
 import { MediaGalleryItem } from './media-gallery-item';
-import { PhotoZipDownload } from './photo-zip-download';
 import { VideoDownloadControls } from './video-download-controls';
 
 /**

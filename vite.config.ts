@@ -10,6 +10,9 @@ export default defineConfig({
     port: localPort,
     strictPort: true,
   },
+  dev: {
+
+  },
   preview: {
     port: localPort,
     strictPort: true,

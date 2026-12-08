@@ -2,22 +2,22 @@ import { Dialog } from '@/shared/ui/dialog';
 
 import { MEDIA_GALLERY_DIALOG_WIDTH } from '../constants';
 import type { MediaGalleryDialogProps } from '../types';
-import { ArticleMediaStatus } from './article-media-status';
+import { MediaGallery } from './media-gallery';
 
 /**
- * Открывает галерею и состояния загрузки медиа карточки в одном окне.
- * @param props Артикул, состояние окна и обработчик закрытия.
+ * Показывает загруженную галерею карточки.
+ * @param props Карточка и обработчик закрытия.
  */
-export function MediaGalleryDialog({ open, article, onClose }: MediaGalleryDialogProps) {
+export function MediaGalleryDialog({ card, onClose }: MediaGalleryDialogProps) {
   return (
     <Dialog
       width={MEDIA_GALLERY_DIALOG_WIDTH}
-      title={`Артикул ${article ?? ''}`}
-      open={open}
+      title={`Артикул ${card?.article ?? ''}`}
+      open={Boolean(card)}
       onClose={onClose}
       resetOnClose
     >
-      {open && article && <ArticleMediaStatus key={article} article={article} />}
+      {card && <MediaGallery key={card.article} article={card.article} {...card.media} />}
     </Dialog>
   );
 }

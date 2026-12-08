@@ -48,7 +48,7 @@ export function Dialog({ title, open, onClose, children, width, resetOnClose }: 
       classNames={{
         container: 'flex max-h-[calc(100dvh-2rem)] flex-col',
         header: 'shrink-0',
-        body: 'min-h-0 overflow-y-auto overscroll-contain',
+        body: 'flex min-h-0 flex-col overflow-y-auto overscroll-contain',
       }}
     >
       {children}

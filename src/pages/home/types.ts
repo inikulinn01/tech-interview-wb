@@ -1,26 +1,27 @@
-import type { MediaPhoto } from '@/entities/wildberries-media';
+import type { MediaPhoto, ProductMedia } from '@/entities/wildberries-media';
 
 /** Свойства формы артикула. */
 export interface ArticleFormProps {
   /**
-   * Передаёт проверенный артикул.
+   * Передаёт загруженные медиа карточки.
    * @param article Артикул Wildberries.
+   * @param media Медиа карточки.
    */
-  onSubmit: (article: string) => void;
+  onLoaded: (article: string, media: ProductMedia) => void;
 }
 
-/** Свойства состояния запроса медиа. */
-export interface ArticleMediaStatusProps {
-  /** Артикул открытой карточки. */
+/** Загруженная карточка галереи. */
+export interface LoadedArticle {
+  /** Артикул Wildberries. */
   article: string;
+  /** Медиа карточки. */
+  media: ProductMedia;
 }
 
 /** Свойства диалога галереи. */
 export interface MediaGalleryDialogProps {
-  /** Открыто ли окно. */
-  open: boolean;
-  /** Артикул открытой карточки. */
-  article: string | undefined;
+  /** Карточка открытой галереи. */
+  card: LoadedArticle | undefined;
   /** Закрывает окно. */
   onClose: () => void;
 }
@@ -51,6 +52,18 @@ export interface MediaGalleryProps {
   photos: readonly MediaPhoto[];
   /** Есть ли у карточки видео. */
   hasVideo: boolean;
+}
+
+/** Свойства карточки фотографии. */
+export interface MediaGalleryItemProps {
+  /** URL превью фотографии. */
+  previewUrl: string;
+  /** Порядковый номер в галерее. */
+  position: number;
+  /** Выбрана ли фотография. */
+  checked: boolean;
+  /** Меняет состояние выбора фотографии. */
+  onChange: (checked: boolean) => void;
 }
 
 /** Свойства управления скачиванием видео. */

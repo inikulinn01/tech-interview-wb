@@ -38,20 +38,30 @@ export function MediaGallery({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="flex min-h-0 flex-col">
+      <div className="flex shrink-0 flex-wrap items-start gap-x-4 gap-y-2 border-b border-gray-200 pb-3">
+        {photos.length > 0 && (
+          <div className="self-center">
+            <Checkbox
+              checked={allSelected}
+              indeterminate={!allSelected && selectedIds.length > 0}
+              onChange={(checked) =>
+                setExcludedIds(checked ? new Set() : new Set(photos.map(({ id }) => id)))
+              }
+            >
+              Выбрать все
+            </Checkbox>
+          </div>
+        )}
+        <div className="flex flex-wrap items-start gap-2">
+          <PhotoZipDownload article={article} photos={photos} selectedIds={selectedIds} />
+          {hasVideo && <VideoDownloadControls article={article} />}
+        </div>
+      </div>
       {photos.length === 0 ? (
-        <p role="status">У карточки нет фотографий.</p>
+        <p className="pt-3" role="status">У карточки нет фотографий.</p>
       ) : (
-        <>
-          <Checkbox
-            checked={allSelected}
-            indeterminate={!allSelected && selectedIds.length > 0}
-            onChange={(checked) =>
-              setExcludedIds(checked ? new Set() : new Set(photos.map(({ id }) => id)))
-            }
-          >
-            Выбрать все
-          </Checkbox>
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-1 pt-3 pb-1">
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {photos.map(({ id, previewUrl }, index) => (
               <MediaGalleryItem
@@ -63,12 +73,8 @@ export function MediaGallery({
               />
             ))}
           </ul>
-        </>
+        </div>
       )}
-      <div className="flex flex-wrap gap-2">
-        <PhotoZipDownload article={article} photos={photos} selectedIds={selectedIds} />
-        {hasVideo && <VideoDownloadControls article={article} />}
-      </div>
     </div>
   );
 }

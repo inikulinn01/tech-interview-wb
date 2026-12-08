@@ -65,11 +65,10 @@ export function VideoDownloadControls({ article }: VideoDownloadControlsProps) {
       {error && <p role="alert">{error}</p>}
       <div className="flex flex-wrap gap-2">
         <Button busy={downloading} disabled={downloading} onClick={() => { void startDownload(); }}>
-          {error ? 'Повторить скачивание видео' : 'Скачать видео'}
+          {downloading ? 'Скачиваем видео…' : error ? 'Повторить скачивание видео' : 'Скачать видео'}
         </Button>
         {downloading && <Button onClick={cancelDownload}>Отменить скачивание видео</Button>}
       </div>
-      {downloading && <p role="status">Скачиваем видео…</p>}
     </div>
   );
 }

@@ -1,5 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
-
 import { getProductMedia } from './requests';
 
 /** Ключ запросов медиа Wildberries. */
@@ -17,9 +15,10 @@ export function getProductMediaQueryKey(article: string) {
  * Загружает медиа карточки из CDN Wildberries.
  * @param article Артикул карточки.
  */
-export function useProductMedia(article: string) {
-  return useQuery({
+export function getProductMediaQueryOptions(article: string) {
+  return {
     queryKey: getProductMediaQueryKey(article),
-    queryFn: ({ signal }) => getProductMedia(article, signal),
-  });
+    queryFn: ({ signal }: { signal: AbortSignal; }) => getProductMedia(article, signal),
+    networkMode: 'always' as const,
+  };
 }

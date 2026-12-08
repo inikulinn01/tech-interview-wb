@@ -36,5 +36,5 @@ export function ArticleMediaStatus({ article }: ArticleMediaStatusProps) {
     return <p role="status">У карточки нет фотографий.</p>
   }
 
-  return <MediaGallery photos={data.photos} hasVideo={data.hasVideo} />
+  return <MediaGallery article={article} photos={data.photos} hasVideo={data.hasVideo} />
 }

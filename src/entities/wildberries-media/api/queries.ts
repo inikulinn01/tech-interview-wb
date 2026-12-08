@@ -1,17 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getFixtureProductMedia } from './requests'
+import { getProductMedia } from './requests'
 
-/** Ключ запросов тестовых медиа. */
-const FIXTURE_PRODUCT_MEDIA_QUERY_KEY = 'fixture-product-media'
+/** Ключ запросов медиа Wildberries. */
+const PRODUCT_MEDIA_QUERY_KEY = 'product-media'
 
 /**
- * Загружает тестовые медиа через TanStack Query.
+ * Загружает медиа карточки из CDN Wildberries.
  * @param article Артикул карточки.
  */
 export function useProductMedia(article: string) {
   return useQuery({
-    queryKey: [FIXTURE_PRODUCT_MEDIA_QUERY_KEY, article],
-    queryFn: ({ signal }) => getFixtureProductMedia(article, signal),
+    queryKey: [PRODUCT_MEDIA_QUERY_KEY, article],
+    queryFn: ({ signal }) => getProductMedia(article, signal),
   })
 }

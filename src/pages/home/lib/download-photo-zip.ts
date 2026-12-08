@@ -19,22 +19,12 @@ export function createPhotoZipDownload({
   loadPhoto,
   saveFile = saveBrowserFile,
 }: PhotoZipOptions) {
-  let pendingDownload: Promise<void> | undefined
+  let pendingDownload: { key: string; promise: Promise<void> } | undefined
 
   async function download(
     article: string,
-    photosInCardOrder: readonly Photo[],
-    selectedIds: readonly string[],
+    selectedPhotos: readonly { id: string; position: number }[],
   ) {
-    const remainingIds = new Set(selectedIds)
-    const selectedPhotos = photosInCardOrder
-      .map((photo, index) => ({ id: photo.id, position: index + 1 }))
-      .filter(({ id }) => remainingIds.delete(id))
-
-    if (selectedPhotos.length === 0 || remainingIds.size > 0) {
-      throw new Error('Выберите фотографии из текущей карточки.')
-    }
-
     const files: Record<string, Uint8Array> = {}
     for (const { id, position } of selectedPhotos) {
       try {
@@ -59,10 +49,27 @@ export function createPhotoZipDownload({
     photosInCardOrder: readonly Photo[],
     selectedIds: readonly string[],
   ): Promise<void> => {
-    pendingDownload ??= download(article, photosInCardOrder, selectedIds).finally(() => {
-      pendingDownload = undefined
-    })
+    const remainingIds = new Set(selectedIds)
+    const selectedPhotos = photosInCardOrder
+      .map((photo, index) => ({ id: photo.id, position: index + 1 }))
+      .filter(({ id }) => remainingIds.delete(id))
 
-    return pendingDownload
+    if (selectedPhotos.length === 0 || remainingIds.size > 0) {
+      return Promise.reject(new Error('Выберите фотографии из текущей карточки.'))
+    }
+
+    const key = JSON.stringify([article, selectedPhotos])
+    if (pendingDownload) {
+      if (pendingDownload.key === key) return pendingDownload.promise
+      return Promise.reject(new Error('Дождитесь завершения текущего скачивания.'))
+    }
+
+    const promise = Promise.resolve()
+      .then(() => download(article, selectedPhotos))
+      .finally(() => {
+        pendingDownload = undefined
+      })
+    pendingDownload = { key, promise }
+    return promise
   }
 }

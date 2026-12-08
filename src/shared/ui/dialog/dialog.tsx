@@ -44,6 +44,12 @@ export function Dialog({ title, open, onClose, children, width, resetOnClose }: 
       modalRender={(content) => <div onKeyDown={wrapTabFocus}>{content}</div>}
       footer={null}
       width={width}
+      centered
+      classNames={{
+        container: 'flex max-h-[calc(100dvh-2rem)] flex-col',
+        header: 'shrink-0',
+        body: 'min-h-0 overflow-y-auto overscroll-contain',
+      }}
     >
       {children}
     </AntModal>

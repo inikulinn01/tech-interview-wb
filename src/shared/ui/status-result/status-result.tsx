@@ -1,12 +1,11 @@
 import { Result } from 'antd'
-import type { ReactNode } from 'react'
 
-interface StatusResultProps {
-  status: '404'
-  title: ReactNode
-  action?: ReactNode
-}
+import type { StatusResultProps } from './types'
 
-export function StatusResult({ status, title, action }: StatusResultProps) {
-  return <Result status={status} title={title} extra={action} />
+/**
+ * Показывает результат операции или состояние страницы.
+ * @param props Свойства экрана результата.
+ */
+export function StatusResult({ status, title, description, action }: StatusResultProps) {
+  return <Result status={status} title={title} subTitle={description} extra={action} />
 }

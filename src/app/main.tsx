@@ -1,6 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
+import { ThemeProvider } from '@/shared/ui/theme-provider'
+
+import { ErrorBoundary } from './providers/error-boundary'
 import { QueryProvider } from './providers/query-provider'
 import { AppRouter } from './router'
 import './styles/index.css'
@@ -13,8 +16,12 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <QueryProvider>
-      <AppRouter />
-    </QueryProvider>
+    <ThemeProvider>
+      <ErrorBoundary>
+        <QueryProvider>
+          <AppRouter />
+        </QueryProvider>
+      </ErrorBoundary>
+    </ThemeProvider>
   </StrictMode>,
 )

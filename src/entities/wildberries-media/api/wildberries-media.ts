@@ -12,7 +12,7 @@ import {
 } from './constants'
 import { MediaSourceError } from './product-media'
 import type { ProductMedia, ProductVideoSource } from './product-media'
-import { asRecord, fetchCdn, getBasketHost, getOriginRoutes, readCdnJson, readCdnText } from './wildberries-cdn'
+import { asRecord, getBasketHost, getOriginRoutes, requestCdn, rethrowMediaError } from './wildberries-cdn'
 
 /**
  * Загружает метаданные карточки из CDN.
@@ -34,7 +34,7 @@ async function getCard(article: string, signal?: AbortSignal) {
   }
 
   const baseUrl = `https://${host}/vol${volume}/part${part}/${id}`
-  const response = await fetchCdn(`${baseUrl}/info/ru/card.json`, signal)
+  const response = await requestCdn(`${baseUrl}/info/ru/card.json`, signal)
   if (response.status === 404) {
     throw new MediaSourceError('not-found')
   }
@@ -42,12 +42,12 @@ async function getCard(article: string, signal?: AbortSignal) {
     throw new MediaSourceError('source-unavailable')
   }
 
-  const card = asRecord(await readCdnJson(response, signal))
+  const card = asRecord(await response.json())
   if (card?.nm_id !== id) {
     throw new MediaSourceError('source-unavailable')
   }
 
-  // WB omits individual media fields when the product has no media of that type.
+  // Wildberries пропускает поля для отсутствующих типов медиа.
   const media = card.media === undefined ? {} : asRecord(card.media)
   const photoCount = media?.photo_count ?? 0
   const hasVideo = media?.has_video ?? false
@@ -72,7 +72,7 @@ async function getCard(article: string, signal?: AbortSignal) {
  * @param signal Сигнал отмены запроса.
  */
 export async function getProductMedia(article: string, signal?: AbortSignal): Promise<ProductMedia> {
-  const { baseUrl, photoCount, hasVideo, bestQuality } = await getCard(article, signal)
+  const { baseUrl, photoCount, hasVideo, bestQuality } = await getCard(article, signal).catch(rethrowMediaError)
 
   const photos = Array.from({ length: photoCount }, (_, index) => {
     const id = String(index + 1)
@@ -96,7 +96,7 @@ export async function getProductVideoSource(
   article: string,
   signal?: AbortSignal,
 ): Promise<ProductVideoSource | null> {
-  const { id, origin, hasVideo } = await getCard(article, signal)
+  const { id, origin, hasVideo } = await getCard(article, signal).catch(rethrowMediaError)
   if (!hasVideo) return null
 
   const volume = id % VIDEO_VOLUME_COUNT
@@ -108,15 +108,15 @@ export async function getProductVideoSource(
 
   for (const quality of VIDEO_QUALITIES) {
     const playlistUrl = `https://${host}/vol${volume}/part${part}/${id}/hls/${quality}/index.m3u8`
-    const response = await fetchCdn(playlistUrl, signal)
+    const response = await requestCdn(playlistUrl, signal).catch(rethrowMediaError)
     if (response.status === 404) continue
-    if (!response.ok || !(await readCdnText(response, signal)).startsWith(HLS_HEADER)) {
+    if (!response.ok || !(await response.text().catch(rethrowMediaError)).startsWith(HLS_HEADER)) {
       throw new MediaSourceError('source-unavailable')
     }
 
     return { playlistUrl, quality }
   }
 
-  // A flagged video with no accessible playlist is an upstream error.
+  // Если CDN указал наличие видео, отсутствие плейлиста означает ошибку источника.
   throw new MediaSourceError('source-unavailable')
 }

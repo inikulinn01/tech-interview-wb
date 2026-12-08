@@ -1,3 +1,5 @@
+import { apiClient, ApiTransportError } from '@/shared/api'
+
 import { BASKET_HOST_PATTERN, UPSTREAMS_URL } from './constants'
 import { MediaSourceError } from './product-media'
 
@@ -15,50 +17,23 @@ export function asRecord(value: unknown): Record<string, unknown> | undefined {
 }
 
 /**
- * Выполняет запрос к CDN без учётных данных.
- * @param url Адрес ресурса.
+ * Запрашивает ресурс Wildberries без учётных данных.
+ * @param url Адрес ресурса CDN.
  * @param signal Сигнал отмены запроса.
  */
-export async function fetchCdn(url: string, signal?: AbortSignal): Promise<Response> {
-  try {
-    return await fetch(url, { credentials: 'omit', signal })
-  } catch (cause) {
-    signal?.throwIfAborted()
-    throw new MediaSourceError('source-unavailable', { cause })
+export function requestCdn(url: string, signal?: AbortSignal) {
+  return apiClient.request(url, { credentials: 'omit', signal })
+}
+
+/**
+ * Преобразует ошибку транспорта в ошибку источника медиа.
+ * @param error Ошибка запроса или обработки ответа.
+ */
+export function rethrowMediaError(error: unknown): never {
+  if (error instanceof ApiTransportError) {
+    throw new MediaSourceError('source-unavailable', { cause: error })
   }
-}
-
-/**
- * Читает тело ответа и сохраняет причину ошибки.
- * @template T Тип прочитанного значения.
- * @param read Функция чтения тела.
- * @param signal Сигнал отмены запроса.
- */
-async function readCdnBody<T>(read: () => Promise<T>, signal?: AbortSignal): Promise<T> {
-  try {
-    return await read()
-  } catch (cause) {
-    signal?.throwIfAborted()
-    throw new MediaSourceError('source-unavailable', { cause })
-  }
-}
-
-/**
- * Читает JSON из ответа CDN.
- * @param response Ответ CDN.
- * @param signal Сигнал отмены запроса.
- */
-export function readCdnJson(response: Response, signal?: AbortSignal): Promise<unknown> {
-  return readCdnBody(() => response.json(), signal)
-}
-
-/**
- * Читает текст из ответа CDN.
- * @param response Ответ CDN.
- * @param signal Сигнал отмены запроса.
- */
-export function readCdnText(response: Response, signal?: AbortSignal): Promise<string> {
-  return readCdnBody(() => response.text(), signal)
+  throw error
 }
 
 /**
@@ -66,12 +41,12 @@ export function readCdnText(response: Response, signal?: AbortSignal): Promise<s
  * @param signal Сигнал отмены запроса.
  */
 export async function getOriginRoutes(signal?: AbortSignal) {
-  const response = await fetchCdn(UPSTREAMS_URL, signal)
+  const response = await requestCdn(UPSTREAMS_URL, signal)
   if (!response.ok) {
     throw new MediaSourceError('source-unavailable')
   }
 
-  const upstreams = asRecord(await readCdnJson(response, signal))
+  const upstreams = asRecord(await response.json())
   const origin = asRecord(upstreams?.origin)
   if (!origin) {
     throw new MediaSourceError('source-unavailable')

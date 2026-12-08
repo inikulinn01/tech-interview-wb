@@ -1,15 +1,24 @@
+import { BASKET_HOST_PATTERN, UPSTREAMS_URL } from './constants'
 import { MediaSourceError } from './product-media'
 
-const upstreamsUrl = 'https://cdn.wbbasket.ru/api/v3/upstreams'
-
+/** Ключи таблиц корзин фото и видео. */
 type RouteMap = 'mediabasket_route_map' | 'videonme_route_map'
 
+/**
+ * Возвращает объект или undefined.
+ * @param value Значение ответа CDN.
+ */
 export function asRecord(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : undefined
 }
 
+/**
+ * Выполняет запрос к CDN без учётных данных.
+ * @param url Адрес ресурса.
+ * @param signal Сигнал отмены запроса.
+ */
 export async function fetchCdn(url: string, signal?: AbortSignal): Promise<Response> {
   try {
     return await fetch(url, { credentials: 'omit', signal })
@@ -19,6 +28,12 @@ export async function fetchCdn(url: string, signal?: AbortSignal): Promise<Respo
   }
 }
 
+/**
+ * Читает тело ответа и сохраняет причину ошибки.
+ * @template T Тип прочитанного значения.
+ * @param read Функция чтения тела.
+ * @param signal Сигнал отмены запроса.
+ */
 async function readCdnBody<T>(read: () => Promise<T>, signal?: AbortSignal): Promise<T> {
   try {
     return await read()
@@ -28,16 +43,30 @@ async function readCdnBody<T>(read: () => Promise<T>, signal?: AbortSignal): Pro
   }
 }
 
+/**
+ * Читает JSON из ответа CDN.
+ * @param response Ответ CDN.
+ * @param signal Сигнал отмены запроса.
+ */
 export function readCdnJson(response: Response, signal?: AbortSignal): Promise<unknown> {
   return readCdnBody(() => response.json(), signal)
 }
 
+/**
+ * Читает текст из ответа CDN.
+ * @param response Ответ CDN.
+ * @param signal Сигнал отмены запроса.
+ */
 export function readCdnText(response: Response, signal?: AbortSignal): Promise<string> {
   return readCdnBody(() => response.text(), signal)
 }
 
+/**
+ * Загружает таблицы маршрутизации исходных корзин CDN.
+ * @param signal Сигнал отмены запроса.
+ */
 export async function getOriginRoutes(signal?: AbortSignal) {
-  const response = await fetchCdn(upstreamsUrl, signal)
+  const response = await fetchCdn(UPSTREAMS_URL, signal)
   if (!response.ok) {
     throw new MediaSourceError('source-unavailable')
   }
@@ -51,6 +80,12 @@ export async function getOriginRoutes(signal?: AbortSignal) {
   return origin
 }
 
+/**
+ * Находит корзину для тома CDN.
+ * @param origin Таблицы исходных корзин.
+ * @param routeMap Таблица фото или видео.
+ * @param volume Номер тома.
+ */
 export function getBasketHost(
   origin: Record<string, unknown>,
   routeMap: RouteMap,
@@ -73,7 +108,7 @@ export function getBasketHost(
       if (
         typeof from !== 'number' || !Number.isSafeInteger(from) ||
         typeof to !== 'number' || !Number.isSafeInteger(to) ||
-        typeof host !== 'string' || !/^(?:videonme-)?basket-\d+\.wbbasket\.ru$/.test(host)
+        typeof host !== 'string' || !BASKET_HOST_PATTERN.test(host)
       ) {
         throw new MediaSourceError('source-unavailable')
       }

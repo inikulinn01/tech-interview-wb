@@ -1,18 +1,33 @@
+import {
+  ARTICLE_PATTERN,
+  HLS_HEADER,
+  PHOTO_FULL_SIZE,
+  PHOTO_HQ_SIZE,
+  PHOTO_PART_SIZE,
+  PHOTO_PREVIEW_SIZE,
+  PHOTO_VOLUME_SIZE,
+  VIDEO_PART_DIVISOR,
+  VIDEO_QUALITIES,
+  VIDEO_VOLUME_COUNT,
+} from './constants'
 import { MediaSourceError } from './product-media'
 import type { ProductMedia, ProductVideoSource } from './product-media'
 import { asRecord, fetchCdn, getBasketHost, getOriginRoutes, readCdnJson, readCdnText } from './wildberries-cdn'
 
-const videoQualities = ['2160p', '1440p', '1080p', '720p', '480p', '360p'] as const
-
+/**
+ * Загружает метаданные карточки из CDN.
+ * @param article Артикул Wildberries.
+ * @param signal Сигнал отмены запроса.
+ */
 async function getCard(article: string, signal?: AbortSignal) {
   const id = Number(article)
-  if (!/^\d+$/.test(article) || !Number.isSafeInteger(id) || id <= 0) {
+  if (!ARTICLE_PATTERN.test(article) || !Number.isSafeInteger(id) || id <= 0) {
     throw new MediaSourceError('not-found')
   }
 
   const origin = await getOriginRoutes(signal)
-  const volume = Math.floor(id / 100_000)
-  const part = Math.floor(id / 1_000)
+  const volume = Math.floor(id / PHOTO_VOLUME_SIZE)
+  const part = Math.floor(id / PHOTO_PART_SIZE)
   const host = getBasketHost(origin, 'mediabasket_route_map', volume)
   if (!host) {
     throw new MediaSourceError('not-found')
@@ -51,15 +66,20 @@ async function getCard(article: string, signal?: AbortSignal) {
   return { id, origin, baseUrl, photoCount, hasVideo, bestQuality }
 }
 
+/**
+ * Возвращает фото карточки и признак наличия видео.
+ * @param article Артикул Wildberries.
+ * @param signal Сигнал отмены запроса.
+ */
 export async function getProductMedia(article: string, signal?: AbortSignal): Promise<ProductMedia> {
   const { baseUrl, photoCount, hasVideo, bestQuality } = await getCard(article, signal)
 
   const photos = Array.from({ length: photoCount }, (_, index) => {
     const id = String(index + 1)
-    const downloadSize = bestQuality.has(index + 1) ? 'hq' : 'big'
+    const downloadSize = bestQuality.has(index + 1) ? PHOTO_HQ_SIZE : PHOTO_FULL_SIZE
     return {
       id,
-      previewUrl: `${baseUrl}/images/c246x328/${id}.webp`,
+      previewUrl: `${baseUrl}/images/${PHOTO_PREVIEW_SIZE}/${id}.webp`,
       downloadUrl: `${baseUrl}/images/${downloadSize}/${id}.webp`,
     }
   })
@@ -67,6 +87,11 @@ export async function getProductMedia(article: string, signal?: AbortSignal): Pr
   return { photos, hasVideo }
 }
 
+/**
+ * Находит HLS наивысшего доступного качества или возвращает null для карточки без видео.
+ * @param article Артикул Wildberries.
+ * @param signal Сигнал отмены запроса.
+ */
 export async function getProductVideoSource(
   article: string,
   signal?: AbortSignal,
@@ -74,18 +99,18 @@ export async function getProductVideoSource(
   const { id, origin, hasVideo } = await getCard(article, signal)
   if (!hasVideo) return null
 
-  const volume = id % 144
-  const part = Math.floor(id / 10_000)
+  const volume = id % VIDEO_VOLUME_COUNT
+  const part = Math.floor(id / VIDEO_PART_DIVISOR)
   const host = getBasketHost(origin, 'videonme_route_map', volume)
   if (!host) {
     throw new MediaSourceError('source-unavailable')
   }
 
-  for (const quality of videoQualities) {
+  for (const quality of VIDEO_QUALITIES) {
     const playlistUrl = `https://${host}/vol${volume}/part${part}/${id}/hls/${quality}/index.m3u8`
     const response = await fetchCdn(playlistUrl, signal)
     if (response.status === 404) continue
-    if (!response.ok || !(await readCdnText(response, signal)).startsWith('#EXTM3U')) {
+    if (!response.ok || !(await readCdnText(response, signal)).startsWith(HLS_HEADER)) {
       throw new MediaSourceError('source-unavailable')
     }
 

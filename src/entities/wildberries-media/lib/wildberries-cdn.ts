@@ -1,8 +1,8 @@
 import { apiClient, ApiTransportError } from '@/shared/api'
 
 import { BASKET_HOST_PATTERN, UPSTREAMS_URL } from './constants'
-import { MediaSourceError } from './media-source-error'
-import type { RouteMap } from './types'
+import { MediaSourceError } from '../model/media-source-error'
+import type { RouteMap } from '../model/types'
 
 /**
  * Возвращает объект или undefined.

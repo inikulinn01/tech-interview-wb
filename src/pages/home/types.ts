@@ -25,23 +25,32 @@ export interface MediaGalleryDialogProps {
   onClose: () => void
 }
 
+/** Свойства кнопки скачивания ZIP с фотографиями. */
+export interface PhotoZipDownloadProps {
+  /** Артикул открытой карточки. */
+  article: string
+  /** Фотографии в порядке карточки. */
+  photos: readonly MediaPhoto[]
+  /** Идентификаторы выбранных фотографий. */
+  selectedIds: readonly string[]
+}
+
+/** Ход загрузки файлов для ZIP. */
+export interface PhotoZipProgress {
+  /** Количество полученных файлов. */
+  loaded: number
+  /** Количество файлов в выбранном наборе. */
+  total: number
+}
+
 /** Свойства галереи карточки. */
 export interface MediaGalleryProps {
   /** Артикул открытой карточки. */
   article: string
   /** Фотографии в порядке карточки. */
-  photos: readonly Pick<MediaPhoto, 'id' | 'previewUrl'>[]
+  photos: readonly MediaPhoto[]
   /** Есть ли у карточки видео. */
   hasVideo: boolean
-  /**
-   * Скачивает выбранные фотографии.
-   * @param selectedIds Идентификаторы фото в порядке карточки.
-   */
-  onDownloadPhotos?: (selectedIds: string[]) => void
-  /** Скачиваются ли фотографии. */
-  downloadingPhotos?: boolean
-  /** Сообщение об ошибке скачивания. */
-  downloadError?: string
 }
 
 /** Свойства управления скачиванием видео. */

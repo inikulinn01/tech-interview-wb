@@ -3,18 +3,13 @@ import { useState } from 'react'
 import { Button } from '@/shared/ui/button'
 import { Checkbox } from '@/shared/ui/checkbox'
 
+import type { MediaGalleryProps } from '../types'
 import { MediaGalleryItem } from './media-gallery-item'
 
-export interface MediaGalleryProps {
-  photos: readonly { id: string; previewUrl: string }[]
-  hasVideo: boolean
-  onDownloadPhotos: (selectedIds: string[]) => void
-  onDownloadVideo: () => void
-  downloadingPhotos?: boolean
-  downloadingVideo?: boolean
-  downloadError?: string
-}
-
+/**
+ * Показывает фотографии и управляет выбором внутри карточки.
+ * @param props Данные карточки и доступные действия скачивания.
+ */
 export function MediaGallery({
   photos,
   hasVideo,
@@ -28,6 +23,11 @@ export function MediaGallery({
   const selectedIds = photos.filter(({ id }) => !excludedIds.has(id)).map(({ id }) => id)
   const allSelected = selectedIds.length === photos.length
 
+  /**
+   * Меняет выбор отдельного фото.
+   * @param id Идентификатор фото.
+   * @param checked Новое состояние чекбокса.
+   */
   function togglePhoto(id: string, checked: boolean) {
     setExcludedIds((previous) => {
       const next = new Set(previous)
@@ -43,7 +43,7 @@ export function MediaGallery({
   return (
     <div className="space-y-4">
       {photos.length === 0 ? (
-        <p>У этой карточки нет фотографий.</p>
+        <p role="status">У карточки нет фотографий.</p>
       ) : (
         <>
           <Checkbox
@@ -69,21 +69,25 @@ export function MediaGallery({
         </>
       )}
       {downloadError && <p role="alert">{downloadError}</p>}
-      <div className="flex flex-wrap gap-2">
-        <Button
-          primary
-          disabled={selectedIds.length === 0}
-          busy={downloadingPhotos}
-          onClick={() => onDownloadPhotos(selectedIds)}
-        >
-          Скачать фото
-        </Button>
-        {hasVideo && (
-          <Button busy={downloadingVideo} onClick={onDownloadVideo}>
-            Скачать видео
-          </Button>
-        )}
-      </div>
+      {(onDownloadPhotos || (hasVideo && onDownloadVideo)) && (
+        <div className="flex flex-wrap gap-2">
+          {onDownloadPhotos && (
+            <Button
+              primary
+              disabled={selectedIds.length === 0}
+              busy={downloadingPhotos}
+              onClick={() => onDownloadPhotos(selectedIds)}
+            >
+              Скачать фото
+            </Button>
+          )}
+          {hasVideo && onDownloadVideo && (
+            <Button busy={downloadingVideo} onClick={onDownloadVideo}>
+              Скачать видео
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

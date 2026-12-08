@@ -1,33 +1,23 @@
-import { Button } from '@/shared/ui/button'
 import { Dialog } from '@/shared/ui/dialog'
-import { MediaGallery } from './media-gallery'
-import type { MediaGalleryProps } from './media-gallery'
 
-export type MediaGalleryDialogState =
-  | { status: 'loading' }
-  | { status: 'error'; message: string; onRetry?: () => void }
-  | ({ status: 'ready' } & MediaGalleryProps)
+import { MEDIA_GALLERY_DIALOG_WIDTH } from '../constants'
+import type { MediaGalleryDialogProps } from '../types'
+import { ArticleMediaStatus } from './article-media-status'
 
-export interface MediaGalleryDialogProps {
-  open: boolean
-  article: string
-  state: MediaGalleryDialogState
-  onClose: () => void
-}
-
-export function MediaGalleryDialog({ open, article, state, onClose }: MediaGalleryDialogProps) {
+/**
+ * Открывает галерею и состояния загрузки медиа карточки в одном окне.
+ * @param props Артикул, состояние окна и обработчик закрытия.
+ */
+export function MediaGalleryDialog({ open, article, onClose }: MediaGalleryDialogProps) {
   return (
-    <Dialog width={760} resetOnClose title={`Медиа товара ${article}`} open={open} onClose={onClose}>
-      {state.status === 'loading' && (
-        <p className="py-8 text-center" role="status">Загружаем медиа…</p>
-      )}
-      {state.status === 'error' && (
-        <div className="space-y-4 py-4">
-          <p role="alert">{state.message}</p>
-          {state.onRetry && <Button onClick={state.onRetry}>Повторить</Button>}
-        </div>
-      )}
-      {state.status === 'ready' && <MediaGallery key={article} {...state} />}
+    <Dialog
+      width={MEDIA_GALLERY_DIALOG_WIDTH}
+      title={`Артикул ${article ?? ''}`}
+      open={open}
+      onClose={onClose}
+      resetOnClose
+    >
+      {open && article && <ArticleMediaStatus key={article} article={article} />}
     </Dialog>
   )
 }

@@ -1,9 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { getProductMediaQueryKey } from '@/entities/wildberries-media'
-import { Dialog } from '@/shared/ui/dialog'
 import { ArticleForm } from './article-form'
-import { ArticleMediaStatus } from './article-media-status'
+import { MediaGalleryDialog } from './media-gallery-dialog'
 
 /** Страница скачивания медиа Wildberries. */
 export function HomePage() {
@@ -32,9 +31,7 @@ export function HomePage() {
     <main className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="text-4xl font-semibold tracking-tight">Скачать медиа Wildberries</h1>
       <ArticleForm onSubmit={openArticle} />
-      <Dialog open={open} title={`Артикул ${article ?? ''}`} onClose={closeArticle}>
-        {open && article && <ArticleMediaStatus key={article} article={article} />}
-      </Dialog>
+      <MediaGalleryDialog open={open} article={article} onClose={closeArticle} />
     </main>
   )
 }

@@ -16,4 +16,6 @@ export interface ApiResponse {
   json(): Promise<unknown>
   /** Читает тело ответа как текст. */
   text(): Promise<string>
+  /** Читает тело ответа как двоичные данные. */
+  arrayBuffer(): Promise<ArrayBuffer>
 }

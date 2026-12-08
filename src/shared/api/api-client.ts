@@ -34,6 +34,7 @@ async function request(url: string, options: ApiRequestOptions = {}): Promise<Ap
     ok: response.ok,
     json: () => readBody(() => response.json(), signal),
     text: () => readBody(() => response.text(), signal),
+    arrayBuffer: () => readBody(() => response.arrayBuffer(), signal),
   }
 }
 

@@ -4,6 +4,7 @@ import { Button } from '@/shared/ui/button'
 import { Checkbox } from '@/shared/ui/checkbox'
 
 import type { MediaGalleryProps } from '../types'
+import { PhotoZipDownload } from './photo-zip-download'
 import { MediaGalleryItem } from './media-gallery-item'
 
 /**
@@ -11,11 +12,10 @@ import { MediaGalleryItem } from './media-gallery-item'
  * @param props Данные карточки и доступные действия скачивания.
  */
 export function MediaGallery({
+  article,
   photos,
   hasVideo,
-  onDownloadPhotos,
   onDownloadVideo,
-  downloadingPhotos,
   downloadingVideo,
   downloadError,
 }: MediaGalleryProps) {
@@ -69,25 +69,14 @@ export function MediaGallery({
         </>
       )}
       {downloadError && <p role="alert">{downloadError}</p>}
-      {(onDownloadPhotos || (hasVideo && onDownloadVideo)) && (
-        <div className="flex flex-wrap gap-2">
-          {onDownloadPhotos && (
-            <Button
-              primary
-              disabled={selectedIds.length === 0}
-              busy={downloadingPhotos}
-              onClick={() => onDownloadPhotos(selectedIds)}
-            >
-              Скачать фото
-            </Button>
-          )}
-          {hasVideo && onDownloadVideo && (
-            <Button busy={downloadingVideo} onClick={onDownloadVideo}>
-              Скачать видео
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="flex flex-wrap gap-2">
+        <PhotoZipDownload article={article} photos={photos} selectedIds={selectedIds} />
+        {hasVideo && onDownloadVideo && (
+          <Button busy={downloadingVideo} onClick={onDownloadVideo}>
+            Скачать видео
+          </Button>
+        )}
+      </div>
     </div>
   )
 }

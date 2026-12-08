@@ -6,3 +6,5 @@ export type {
   ProductMedia,
   ProductVideoSource,
 } from './api/types'
+export { normalizeArticle } from './api/normalize-article'
+export { useProductMedia } from './api/use-product-media'

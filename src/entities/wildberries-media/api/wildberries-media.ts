@@ -1,7 +1,6 @@
 import { apiClient } from '@/shared/api'
 
 import {
-  ARTICLE_PATTERN,
   HLS_HEADER,
   PHOTO_FULL_SIZE,
   PHOTO_HQ_SIZE,
@@ -13,6 +12,7 @@ import {
   VIDEO_VOLUME_COUNT,
 } from './constants'
 import { MediaSourceError } from './media-source-error'
+import { normalizeArticle } from './normalize-article'
 import type { ProductMedia, ProductVideoSource } from './types'
 import { asRecord, getBasketHost, getOriginRoutes, rethrowMediaError } from './wildberries-cdn'
 
@@ -22,11 +22,12 @@ import { asRecord, getBasketHost, getOriginRoutes, rethrowMediaError } from './w
  * @param signal Сигнал отмены запроса.
  */
 async function getCard(article: string, signal?: AbortSignal) {
-  const id = Number(article)
-  if (!ARTICLE_PATTERN.test(article) || !Number.isSafeInteger(id) || id <= 0) {
+  const normalizedArticle = normalizeArticle(article)
+  if (normalizedArticle === undefined) {
     throw new MediaSourceError('not-found')
   }
 
+  const id = Number(normalizedArticle)
   const origin = await getOriginRoutes(signal)
   const volume = Math.floor(id / PHOTO_VOLUME_SIZE)
   const part = Math.floor(id / PHOTO_PART_SIZE)

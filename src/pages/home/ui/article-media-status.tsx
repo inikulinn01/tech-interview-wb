@@ -1,10 +1,12 @@
-import { FixtureMediaError, useProductMedia } from '@/entities/product-media'
+import { MediaSourceError, useProductMedia } from '@/entities/wildberries-media'
 import { Button } from '@/shared/ui/button'
 
-interface ArticleMediaStatusProps {
-  article: string
-}
+import type { ArticleMediaStatusProps } from '../types'
 
+/**
+ * Показывает состояние запроса медиа.
+ * @param props Артикул для запроса.
+ */
 export function ArticleMediaStatus({ article }: ArticleMediaStatusProps) {
   const { data, error, fetchStatus, isPending, refetch } = useProductMedia(article)
 
@@ -16,7 +18,7 @@ export function ArticleMediaStatus({ article }: ArticleMediaStatusProps) {
     return <p role="status">Загружаем медиа карточки…</p>
   }
 
-  if (error instanceof FixtureMediaError && error.code === 'not-found') {
+  if (error instanceof MediaSourceError && error.code === 'not-found') {
     return <p role="alert">Карточка с таким артикулом не найдена.</p>
   }
 

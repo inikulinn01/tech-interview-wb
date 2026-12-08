@@ -1,14 +1,11 @@
 import { Input } from 'antd'
 
-export interface TextInputProps {
-  id: string
-  value: string
-  onChange: (value: string) => void
-  inputMode?: 'numeric'
-  describedBy?: string
-  invalid?: boolean
-}
+import type { TextInputProps } from './types'
 
+/**
+ * Управляемое текстовое поле.
+ * @param props Свойства компонента.
+ */
 export function TextInput({ id, value, onChange, inputMode, describedBy, invalid }: TextInputProps) {
   return (
     <Input

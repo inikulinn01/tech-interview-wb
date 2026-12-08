@@ -3,10 +3,15 @@ import { Dialog } from '@/shared/ui/dialog'
 import { ArticleForm } from './article-form'
 import { ArticleMediaStatus } from './article-media-status'
 
+/** Страница скачивания медиа Wildberries. */
 export function HomePage() {
   const [article, setArticle] = useState<string>()
   const [open, setOpen] = useState(false)
 
+  /**
+   * Открывает окно с медиа карточки.
+   * @param nextArticle Артикул карточки.
+   */
   function openArticle(nextArticle: string) {
     setArticle(nextArticle)
     setOpen(true)

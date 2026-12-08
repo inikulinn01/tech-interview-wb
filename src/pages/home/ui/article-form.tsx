@@ -1,16 +1,23 @@
 import { useState } from 'react'
 import type { SubmitEvent } from 'react'
+import { normalizeArticle } from '@/entities/wildberries-media'
 import { Button } from '@/shared/ui/button'
 import { TextInput } from '@/shared/ui/text-input'
 
-interface ArticleFormProps {
-  onSubmit: (article: string) => void
-}
+import type { ArticleFormProps } from '../types'
 
+/**
+ * Проверяет и отправляет артикул.
+ * @param props Обработчик отправки формы.
+ */
 export function ArticleForm({ onSubmit }: ArticleFormProps) {
   const [value, setValue] = useState('')
   const [error, setError] = useState<string>()
 
+  /**
+   * Проверяет введённый артикул.
+   * @param event Событие отправки формы.
+   */
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -21,15 +28,20 @@ export function ArticleForm({ onSubmit }: ArticleFormProps) {
       return
     }
 
-    if (!/^\d+$/.test(article) || !/[1-9]/.test(article)) {
-      setError('Введите артикул цифрами.')
+    const normalizedArticle = normalizeArticle(article)
+    if (normalizedArticle === undefined) {
+      setError('Введите корректный числовой артикул.')
       return
     }
 
     setError(undefined)
-    onSubmit(article)
+    onSubmit(normalizedArticle)
   }
 
+  /**
+   * Обновляет поле и сбрасывает ошибку.
+   * @param nextValue Новое значение поля.
+   */
   function handleChange(nextValue: string) {
     setValue(nextValue)
     setError(undefined)

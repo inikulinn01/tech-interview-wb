@@ -51,10 +51,10 @@ export interface MediaGalleryProps {
   photos: readonly MediaPhoto[]
   /** Есть ли у карточки видео. */
   hasVideo: boolean
-  /** Скачивает видео карточки. */
-  onDownloadVideo?: () => void
-  /** Скачивается ли видео. */
-  downloadingVideo?: boolean
-  /** Сообщение об ошибке скачивания. */
-  downloadError?: string
+}
+
+/** Свойства управления скачиванием видео. */
+export interface VideoDownloadControlsProps {
+  /** Артикул открытой карточки. */
+  article: string
 }

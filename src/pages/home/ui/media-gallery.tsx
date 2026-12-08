@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
-import { Button } from '@/shared/ui/button'
 import { Checkbox } from '@/shared/ui/checkbox'
 
 import type { MediaGalleryProps } from '../types'
-import { PhotoZipDownload } from './photo-zip-download'
 import { MediaGalleryItem } from './media-gallery-item'
+import { PhotoZipDownload } from './photo-zip-download'
+import { VideoDownloadControls } from './video-download-controls'
 
 /**
  * Показывает фотографии и управляет выбором внутри карточки.
@@ -15,9 +15,6 @@ export function MediaGallery({
   article,
   photos,
   hasVideo,
-  onDownloadVideo,
-  downloadingVideo,
-  downloadError,
 }: MediaGalleryProps) {
   const [excludedIds, setExcludedIds] = useState<Set<string>>(() => new Set())
   const selectedIds = photos.filter(({ id }) => !excludedIds.has(id)).map(({ id }) => id)
@@ -68,14 +65,9 @@ export function MediaGallery({
           </ul>
         </>
       )}
-      {downloadError && <p role="alert">{downloadError}</p>}
       <div className="flex flex-wrap gap-2">
         <PhotoZipDownload article={article} photos={photos} selectedIds={selectedIds} />
-        {hasVideo && onDownloadVideo && (
-          <Button busy={downloadingVideo} onClick={onDownloadVideo}>
-            Скачать видео
-          </Button>
-        )}
+        {hasVideo && <VideoDownloadControls article={article} />}
       </div>
     </div>
   )

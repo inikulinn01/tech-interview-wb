@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { Button } from '@/shared/ui/button'
 import { Checkbox } from '@/shared/ui/checkbox'
 
+import { MediaGalleryItem } from './media-gallery-item'
+
 export interface MediaGalleryProps {
   photos: readonly { id: string; previewUrl: string }[]
   hasVideo: boolean
@@ -55,25 +57,13 @@ export function MediaGallery({
           </Checkbox>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {photos.map(({ id, previewUrl }, index) => (
-              <li
+              <MediaGalleryItem
                 key={id}
-                className="overflow-hidden rounded-lg border border-slate-200 focus-within:ring-2 focus-within:ring-blue-600"
-              >
-                <img
-                  className="aspect-square w-full bg-slate-100 object-contain"
-                  src={previewUrl}
-                  alt=""
-                  loading="lazy"
-                />
-                <div className="p-2">
-                  <Checkbox
-                    checked={!excludedIds.has(id)}
-                    onChange={(checked) => togglePhoto(id, checked)}
-                  >
-                    Фото {index + 1}
-                  </Checkbox>
-                </div>
-              </li>
+                previewUrl={previewUrl}
+                position={index + 1}
+                checked={!excludedIds.has(id)}
+                onChange={(checked) => togglePhoto(id, checked)}
+              />
             ))}
           </ul>
         </>

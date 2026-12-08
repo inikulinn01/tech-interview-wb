@@ -1,16 +1,30 @@
+/** Источник видео: готовый MP4 или HLS-плейлист выбранного качества. */
 export type VideoDownloadSource = {
   format: 'mp4' | 'hls'
   url: string
 }
 
+/** Передаёт готовый файл браузеру для сохранения под указанным именем. */
 type SaveVideoFile = (file: Blob, filename: string) => void
 
+/**
+ * Создаёт обработчик скачивания MP4 и переиспользует активную загрузку для того же артикула.
+ * @param saveFile Функция сохранения готового файла.
+ * @returns Обработчик скачивания видео по артикулу.
+ */
 export function createVideoDownload(saveFile: SaveVideoFile) {
   const pendingDownloads = new Map<string, {
     promise: Promise<void>
     signal?: AbortSignal
   }>()
 
+  /**
+   * Скачивает видео и сохраняет его как wb-<артикул>.mp4.
+   * @param article Артикул карточки.
+   * @param source Адрес и формат видео.
+   * @param signal Сигнал отмены новой загрузки.
+   * @returns Промис, который завершается после передачи файла на сохранение.
+   */
   return function downloadVideo(
     article: string,
     source: VideoDownloadSource,
@@ -43,6 +57,12 @@ export function createVideoDownload(saveFile: SaveVideoFile) {
   }
 }
 
+/**
+ * Загружает готовый MP4 и проверяет, что ответ содержит файл.
+ * @param url Адрес MP4.
+ * @param signal Сигнал отмены загрузки.
+ * @returns Файл с типом video/mp4.
+ */
 async function fetchMp4(url: string, signal?: AbortSignal): Promise<Blob> {
   const response = await fetch(url, { signal })
   if (!response.ok) {
@@ -57,6 +77,12 @@ async function fetchMp4(url: string, signal?: AbortSignal): Promise<Blob> {
   return file.slice(0, file.size, 'video/mp4')
 }
 
+/**
+ * Упаковывает дорожки HLS в MP4 без перекодирования.
+ * @param url Адрес HLS-плейлиста.
+ * @param signal Сигнал отмены загрузки и упаковки.
+ * @returns MP4 с исходными видео- и аудиодорожками.
+ */
 async function remuxHls(url: string, signal?: AbortSignal): Promise<Blob> {
   const { BufferTarget, Conversion, HLS_FORMATS, Input, Mp4OutputFormat, Output, UrlSource } =
     await import('mediabunny')

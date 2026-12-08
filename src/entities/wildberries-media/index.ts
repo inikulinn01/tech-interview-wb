@@ -7,4 +7,4 @@ export type {
   ProductVideoSource,
 } from './model/types'
 export { normalizeArticle } from './lib/normalize-article'
-export { useProductMedia } from './api/queries'
+export { getProductMediaQueryKey, useProductMedia } from './api/queries'

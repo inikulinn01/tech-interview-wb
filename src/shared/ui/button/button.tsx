@@ -1,6 +1,6 @@
-import { Button as AntButton } from 'antd'
+import { Button as AntButton } from 'antd';
 
-import type { ButtonProps } from './types'
+import type { ButtonProps } from './types';
 
 /**
  * Кнопка.
@@ -18,5 +18,5 @@ export function Button({ children, type = 'button', primary, disabled, busy, onC
     >
       {children}
     </AntButton>
-  )
+  );
 }

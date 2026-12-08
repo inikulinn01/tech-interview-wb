@@ -1,8 +1,8 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-import { HomePage } from '@/pages/home'
-import { NotFoundPage } from '@/pages/not-found'
-import { homePath } from '@/shared/config'
+import { HomePage } from '@/pages/home';
+import { NotFoundPage } from '@/pages/not-found';
+import { homePath } from '@/shared/config';
 
 export function AppRouter() {
   return (
@@ -12,5 +12,5 @@ export function AppRouter() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }

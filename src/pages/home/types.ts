@@ -1,4 +1,4 @@
-import type { MediaPhoto } from '@/entities/wildberries-media'
+import type { MediaPhoto } from '@/entities/wildberries-media';
 
 /** Свойства формы артикула. */
 export interface ArticleFormProps {
@@ -6,55 +6,55 @@ export interface ArticleFormProps {
    * Передаёт проверенный артикул.
    * @param article Артикул Wildberries.
    */
-  onSubmit: (article: string) => void
+  onSubmit: (article: string) => void;
 }
 
 /** Свойства состояния запроса медиа. */
 export interface ArticleMediaStatusProps {
   /** Артикул открытой карточки. */
-  article: string
+  article: string;
 }
 
 /** Свойства диалога галереи. */
 export interface MediaGalleryDialogProps {
   /** Открыто ли окно. */
-  open: boolean
+  open: boolean;
   /** Артикул открытой карточки. */
-  article: string | undefined
+  article: string | undefined;
   /** Закрывает окно. */
-  onClose: () => void
+  onClose: () => void;
 }
 
 /** Свойства кнопки скачивания ZIP с фотографиями. */
 export interface PhotoZipDownloadProps {
   /** Артикул открытой карточки. */
-  article: string
+  article: string;
   /** Фотографии в порядке карточки. */
-  photos: readonly MediaPhoto[]
+  photos: readonly MediaPhoto[];
   /** Идентификаторы выбранных фотографий. */
-  selectedIds: readonly string[]
+  selectedIds: readonly string[];
 }
 
 /** Ход загрузки файлов для ZIP. */
 export interface PhotoZipProgress {
   /** Количество полученных файлов. */
-  loaded: number
+  loaded: number;
   /** Количество файлов в выбранном наборе. */
-  total: number
+  total: number;
 }
 
 /** Свойства галереи карточки. */
 export interface MediaGalleryProps {
   /** Артикул открытой карточки. */
-  article: string
+  article: string;
   /** Фотографии в порядке карточки. */
-  photos: readonly MediaPhoto[]
+  photos: readonly MediaPhoto[];
   /** Есть ли у карточки видео. */
-  hasVideo: boolean
+  hasVideo: boolean;
 }
 
 /** Свойства управления скачиванием видео. */
 export interface VideoDownloadControlsProps {
   /** Артикул открытой карточки. */
-  article: string
+  article: string;
 }

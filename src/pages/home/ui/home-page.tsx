@@ -1,30 +1,30 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
-import { getProductMediaQueryKey } from '@/entities/wildberries-media'
-import { ArticleForm } from './article-form'
-import { MediaGalleryDialog } from './media-gallery-dialog'
+import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { getProductMediaQueryKey } from '@/entities/wildberries-media';
+import { ArticleForm } from './article-form';
+import { MediaGalleryDialog } from './media-gallery-dialog';
 
 /** Страница скачивания медиа Wildberries. */
 export function HomePage() {
-  const queryClient = useQueryClient()
-  const [article, setArticle] = useState<string>()
-  const [open, setOpen] = useState(false)
+  const queryClient = useQueryClient();
+  const [article, setArticle] = useState<string>();
+  const [open, setOpen] = useState(false);
 
   /**
    * Открывает окно с медиа карточки.
    * @param nextArticle Артикул карточки.
    */
   function openArticle(nextArticle: string) {
-    setArticle(nextArticle)
-    setOpen(true)
+    setArticle(nextArticle);
+    setOpen(true);
   }
 
   /** Закрывает окно и отменяет запрос медиа текущей карточки. */
   function closeArticle() {
     if (article) {
-      void queryClient.cancelQueries({ queryKey: getProductMediaQueryKey(article), exact: true })
+      void queryClient.cancelQueries({ queryKey: getProductMediaQueryKey(article), exact: true });
     }
-    setOpen(false)
+    setOpen(false);
   }
 
   return (
@@ -33,5 +33,5 @@ export function HomePage() {
       <ArticleForm onSubmit={openArticle} />
       <MediaGalleryDialog open={open} article={article} onClose={closeArticle} />
     </main>
-  )
+  );
 }

@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
-import { Checkbox } from '@/shared/ui/checkbox'
+import { Checkbox } from '@/shared/ui/checkbox';
 
-import type { MediaGalleryProps } from '../types'
-import { MediaGalleryItem } from './media-gallery-item'
-import { PhotoZipDownload } from './photo-zip-download'
-import { VideoDownloadControls } from './video-download-controls'
+import type { MediaGalleryProps } from '../types';
+import { MediaGalleryItem } from './media-gallery-item';
+import { PhotoZipDownload } from './photo-zip-download';
+import { VideoDownloadControls } from './video-download-controls';
 
 /**
  * Показывает фотографии и управляет выбором внутри карточки.
@@ -16,9 +16,9 @@ export function MediaGallery({
   photos,
   hasVideo,
 }: MediaGalleryProps) {
-  const [excludedIds, setExcludedIds] = useState<Set<string>>(() => new Set())
-  const selectedIds = photos.filter(({ id }) => !excludedIds.has(id)).map(({ id }) => id)
-  const allSelected = selectedIds.length === photos.length
+  const [excludedIds, setExcludedIds] = useState<Set<string>>(() => new Set());
+  const selectedIds = photos.filter(({ id }) => !excludedIds.has(id)).map(({ id }) => id);
+  const allSelected = selectedIds.length === photos.length;
 
   /**
    * Меняет выбор отдельного фото.
@@ -27,14 +27,14 @@ export function MediaGallery({
    */
   function togglePhoto(id: string, checked: boolean) {
     setExcludedIds((previous) => {
-      const next = new Set(previous)
+      const next = new Set(previous);
       if (checked) {
-        next.delete(id)
+        next.delete(id);
       } else {
-        next.add(id)
+        next.add(id);
       }
-      return next
-    })
+      return next;
+    });
   }
 
   return (
@@ -70,5 +70,5 @@ export function MediaGallery({
         {hasVideo && <VideoDownloadControls article={article} />}
       </div>
     </div>
-  )
+  );
 }

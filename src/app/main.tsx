@@ -1,17 +1,17 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 
-import { ThemeProvider } from '@/shared/ui/theme-provider'
+import { ThemeProvider } from '@/shared/ui/theme-provider';
 
-import { ErrorBoundary } from './providers/error-boundary'
-import { QueryProvider } from './providers/query-provider'
-import { AppRouter } from './router'
-import './styles/index.css'
+import { ErrorBoundary } from './providers/error-boundary';
+import { QueryProvider } from './providers/query-provider';
+import { AppRouter } from './router';
+import './styles/index.css';
 
-const root = document.getElementById('root')
+const root = document.getElementById('root');
 
 if (!root) {
-  throw new Error('Missing root element')
+  throw new Error('Missing root element');
 }
 
 createRoot(root).render(
@@ -24,4 +24,4 @@ createRoot(root).render(
       </ErrorBoundary>
     </ThemeProvider>
   </StrictMode>,
-)
+);

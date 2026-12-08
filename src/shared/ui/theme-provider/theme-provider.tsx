@@ -1,7 +1,7 @@
-import { ConfigProvider } from 'antd'
-import type { PropsWithChildren } from 'react'
+import { ConfigProvider } from 'antd';
+import type { PropsWithChildren } from 'react';
 
-import { BRAND_COLOR } from './constants'
+import { BRAND_COLOR } from './constants';
 
 /**
  * Применяет общую цветовую тему компонентов.
@@ -12,5 +12,5 @@ export function ThemeProvider({ children }: PropsWithChildren) {
     <ConfigProvider theme={{ token: { colorPrimary: BRAND_COLOR } }}>
       {children}
     </ConfigProvider>
-  )
+  );
 }

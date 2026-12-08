@@ -1,10 +1,10 @@
-import { Checkbox } from '@/shared/ui/checkbox'
+import { Checkbox } from '@/shared/ui/checkbox';
 
 interface MediaGalleryItemProps {
-  previewUrl: string
-  position: number
-  checked: boolean
-  onChange: (checked: boolean) => void
+  previewUrl: string;
+  position: number;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
 }
 
 export function MediaGalleryItem({ previewUrl, position, checked, onChange }: MediaGalleryItemProps) {
@@ -22,5 +22,5 @@ export function MediaGalleryItem({ previewUrl, position, checked, onChange }: Me
         </Checkbox>
       </div>
     </li>
-  )
+  );
 }

@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
 
 /** Свойства компонента. */
 export interface DialogProps {
   /** Содержимое окна. */
-  children: ReactNode
+  children: ReactNode;
   /** Открыто ли окно. */
-  open: boolean
+  open: boolean;
   /** Заголовок окна. */
-  title: string
+  title: string;
   /** Ширина окна в пикселях. */
-  width?: number
+  width?: number;
   /** Удаляет содержимое после закрытия. */
-  resetOnClose?: boolean
+  resetOnClose?: boolean;
   /** Обработчик запроса на закрытие. */
-  onClose: () => void
+  onClose: () => void;
 }

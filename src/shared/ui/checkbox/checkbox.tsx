@@ -1,11 +1,11 @@
-import { Checkbox as AntCheckbox } from 'antd'
-import type { ReactNode } from 'react'
+import { Checkbox as AntCheckbox } from 'antd';
+import type { ReactNode } from 'react';
 
 export interface CheckboxProps {
-  children: ReactNode
-  checked: boolean
-  indeterminate?: boolean
-  onChange: (checked: boolean) => void
+  children: ReactNode;
+  checked: boolean;
+  indeterminate?: boolean;
+  onChange: (checked: boolean) => void;
 }
 
 export function Checkbox({
@@ -22,5 +22,5 @@ export function Checkbox({
     >
       {children}
     </AntCheckbox>
-  )
+  );
 }

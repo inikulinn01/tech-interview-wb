@@ -1,6 +1,6 @@
-import { Input } from 'antd'
+import { Input } from 'antd';
 
-import type { TextInputProps } from './types'
+import type { TextInputProps } from './types';
 
 /**
  * Управляемое текстовое поле.
@@ -20,5 +20,5 @@ export function TextInput({ id, label, value, onChange, inputMode, describedBy, 
         aria-describedby={describedBy}
       />
     </div>
-  )
+  );
 }

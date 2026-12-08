@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
 
 /** Свойства сообщения об ошибке. */
 export interface ErrorLabelProps {
   /** Идентификатор для связи с полем. */
-  id: string
+  id: string;
   /** Содержимое сообщения. */
-  children: ReactNode
+  children: ReactNode;
 }

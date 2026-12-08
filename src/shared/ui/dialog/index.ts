@@ -1,2 +1,2 @@
-export { Dialog } from './dialog'
-export type { DialogProps } from './types'
+export { Dialog } from './dialog';
+export type { DialogProps } from './types';

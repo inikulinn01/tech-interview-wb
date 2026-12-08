@@ -1,10 +1,10 @@
-import { homePath } from '@/shared/config'
-import { Button } from '@/shared/ui/button'
-import { StatusResult } from '@/shared/ui/status-result'
+import { homePath } from '@/shared/config';
+import { Button } from '@/shared/ui/button';
+import { StatusResult } from '@/shared/ui/status-result';
 
 /** Заново загружает приложение на главной странице. */
 function returnHome() {
-  window.location.assign(homePath)
+  window.location.assign(homePath);
 }
 
 /** Показывает сообщение о сбое и действие для восстановления. */
@@ -22,5 +22,5 @@ export function AppErrorScreen() {
         }
       />
     </main>
-  )
+  );
 }

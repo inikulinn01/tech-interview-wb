@@ -1,2 +1,2 @@
-export { StatusResult } from './status-result'
-export type { StatusResultProps } from './types'
+export { StatusResult } from './status-result';
+export type { StatusResultProps } from './types';

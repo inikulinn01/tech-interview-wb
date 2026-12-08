@@ -1,5 +1,5 @@
-import { DEFAULT_CREDENTIALS } from './constants'
-import type { ApiRequestOptions, ApiResponse } from './types'
+import { DEFAULT_CREDENTIALS } from './constants';
+import type { ApiRequestOptions, ApiResponse } from './types';
 
 /** Ошибка запроса или чтения ответа. */
 export class ApiTransportError extends Error {
@@ -8,8 +8,8 @@ export class ApiTransportError extends Error {
    * @param cause Исходная ошибка.
    */
   constructor(message: string, cause: unknown) {
-    super(message, { cause })
-    this.name = 'ApiTransportError'
+    super(message, { cause });
+    this.name = 'ApiTransportError';
   }
 }
 
@@ -19,14 +19,14 @@ export class ApiTransportError extends Error {
  * @param options Параметры запроса.
  */
 async function request(url: string, options: ApiRequestOptions = {}): Promise<ApiResponse> {
-  const { signal, credentials = DEFAULT_CREDENTIALS } = options
-  let response: Response
+  const { signal, credentials = DEFAULT_CREDENTIALS } = options;
+  let response: Response;
 
   try {
-    response = await fetch(url, { signal, credentials })
+    response = await fetch(url, { signal, credentials });
   } catch (cause) {
-    signal?.throwIfAborted()
-    throw new ApiTransportError('Не удалось выполнить запрос', cause)
+    signal?.throwIfAborted();
+    throw new ApiTransportError('Не удалось выполнить запрос', cause);
   }
 
   return {
@@ -35,7 +35,7 @@ async function request(url: string, options: ApiRequestOptions = {}): Promise<Ap
     json: () => readBody(() => response.json(), signal),
     text: () => readBody(() => response.text(), signal),
     arrayBuffer: () => readBody(() => response.arrayBuffer(), signal),
-  }
+  };
 }
 
 /**
@@ -46,12 +46,12 @@ async function request(url: string, options: ApiRequestOptions = {}): Promise<Ap
  */
 async function readBody<T>(read: () => Promise<T>, signal?: AbortSignal): Promise<T> {
   try {
-    return await read()
+    return await read();
   } catch (cause) {
-    signal?.throwIfAborted()
-    throw new ApiTransportError('Не удалось прочитать ответ', cause)
+    signal?.throwIfAborted();
+    throw new ApiTransportError('Не удалось прочитать ответ', cause);
   }
 }
 
 /** Общий HTTP-клиент приложения. */
-export const apiClient = { request }
+export const apiClient = { request };

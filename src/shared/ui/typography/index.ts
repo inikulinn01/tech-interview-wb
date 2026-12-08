@@ -1,2 +1,2 @@
-export { ErrorLabel } from './error-label'
-export type { ErrorLabelProps } from './types'
+export { ErrorLabel } from './error-label';
+export type { ErrorLabelProps } from './types';

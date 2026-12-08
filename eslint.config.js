@@ -1,8 +1,8 @@
-import babelParser from '@babel/eslint-parser'
-import stylistic from '@stylistic/eslint-plugin'
-import { defineConfig } from 'eslint/config'
-import react from 'eslint-plugin-react'
-import reactHooks from 'eslint-plugin-react-hooks'
+import babelParser from '@babel/eslint-parser';
+import stylistic from '@stylistic/eslint-plugin';
+import { defineConfig } from 'eslint/config';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
 
 export default defineConfig([
   { ignores: ['dist/'] },
@@ -11,7 +11,7 @@ export default defineConfig([
     plugins: { '@stylistic': stylistic },
     rules: {
       '@stylistic/indent': ['error', 2],
-      '@stylistic/semi': ['error', 'never'],
+      '@stylistic/semi': ['error', 'always'],
     },
   },
   {
@@ -31,8 +31,8 @@ export default defineConfig([
       '@stylistic/member-delimiter-style': [
         'error',
         {
-          multiline: { delimiter: 'none', requireLast: false },
-          singleline: { delimiter: 'comma', requireLast: false },
+          multiline: { delimiter: 'semi', requireLast: true },
+          singleline: { delimiter: 'semi', requireLast: true },
         },
       ],
     },
@@ -54,4 +54,4 @@ export default defineConfig([
       },
     },
   },
-])
+]);

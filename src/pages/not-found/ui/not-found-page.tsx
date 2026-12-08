@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
-import { homePath } from '@/shared/config'
-import { StatusResult } from '@/shared/ui/status-result'
+import { homePath } from '@/shared/config';
+import { StatusResult } from '@/shared/ui/status-result';
 
 export function NotFoundPage() {
   return (
@@ -16,5 +16,5 @@ export function NotFoundPage() {
         }
       />
     </main>
-  )
+  );
 }

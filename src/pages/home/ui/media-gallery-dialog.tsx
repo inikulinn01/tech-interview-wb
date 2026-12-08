@@ -1,8 +1,8 @@
-import { Dialog } from '@/shared/ui/dialog'
+import { Dialog } from '@/shared/ui/dialog';
 
-import { MEDIA_GALLERY_DIALOG_WIDTH } from '../constants'
-import type { MediaGalleryDialogProps } from '../types'
-import { ArticleMediaStatus } from './article-media-status'
+import { MEDIA_GALLERY_DIALOG_WIDTH } from '../constants';
+import type { MediaGalleryDialogProps } from '../types';
+import { ArticleMediaStatus } from './article-media-status';
 
 /**
  * Открывает галерею и состояния загрузки медиа карточки в одном окне.
@@ -19,5 +19,5 @@ export function MediaGalleryDialog({ open, article, onClose }: MediaGalleryDialo
     >
       {open && article && <ArticleMediaStatus key={article} article={article} />}
     </Dialog>
-  )
+  );
 }

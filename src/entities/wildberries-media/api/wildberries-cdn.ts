@@ -17,15 +17,6 @@ export function asRecord(value: unknown): Record<string, unknown> | undefined {
 }
 
 /**
- * Запрашивает ресурс Wildberries без учётных данных.
- * @param url Адрес ресурса CDN.
- * @param signal Сигнал отмены запроса.
- */
-export function requestCdn(url: string, signal?: AbortSignal) {
-  return apiClient.request(url, { credentials: 'omit', signal })
-}
-
-/**
  * Преобразует ошибку транспорта в ошибку источника медиа.
  * @param error Ошибка запроса или обработки ответа.
  */
@@ -41,7 +32,7 @@ export function rethrowMediaError(error: unknown): never {
  * @param signal Сигнал отмены запроса.
  */
 export async function getOriginRoutes(signal?: AbortSignal) {
-  const response = await requestCdn(UPSTREAMS_URL, signal)
+  const response = await apiClient.request(UPSTREAMS_URL, { signal })
   if (!response.ok) {
     throw new MediaSourceError('source-unavailable')
   }
@@ -59,7 +50,7 @@ export async function getOriginRoutes(signal?: AbortSignal) {
  * Находит корзину для тома CDN.
  * @param origin Таблицы исходных корзин.
  * @param routeMap Таблица фото или видео.
- * @param volume Номер тома.
+ * @param volume Номер группы товаров в хранилище CDN.
  */
 export function getBasketHost(
   origin: Record<string, unknown>,

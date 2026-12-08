@@ -1,3 +1,5 @@
+import { apiClient } from '@/shared/api'
+
 import {
   ARTICLE_PATTERN,
   HLS_HEADER,
@@ -12,7 +14,7 @@ import {
 } from './constants'
 import { MediaSourceError } from './product-media'
 import type { ProductMedia, ProductVideoSource } from './product-media'
-import { asRecord, getBasketHost, getOriginRoutes, requestCdn, rethrowMediaError } from './wildberries-cdn'
+import { asRecord, getBasketHost, getOriginRoutes, rethrowMediaError } from './wildberries-cdn'
 
 /**
  * Загружает метаданные карточки из CDN.
@@ -34,7 +36,7 @@ async function getCard(article: string, signal?: AbortSignal) {
   }
 
   const baseUrl = `https://${host}/vol${volume}/part${part}/${id}`
-  const response = await requestCdn(`${baseUrl}/info/ru/card.json`, signal)
+  const response = await apiClient.request(`${baseUrl}/info/ru/card.json`, { signal })
   if (response.status === 404) {
     throw new MediaSourceError('not-found')
   }
@@ -108,7 +110,7 @@ export async function getProductVideoSource(
 
   for (const quality of VIDEO_QUALITIES) {
     const playlistUrl = `https://${host}/vol${volume}/part${part}/${id}/hls/${quality}/index.m3u8`
-    const response = await requestCdn(playlistUrl, signal).catch(rethrowMediaError)
+    const response = await apiClient.request(playlistUrl, { signal }).catch(rethrowMediaError)
     if (response.status === 404) continue
     if (!response.ok || !(await response.text().catch(rethrowMediaError)).startsWith(HLS_HEADER)) {
       throw new MediaSourceError('source-unavailable')

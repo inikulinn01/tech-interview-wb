@@ -1,3 +1,5 @@
+import { DEFAULT_CREDENTIALS } from './constants'
+
 /** Ошибка запроса или чтения ответа. */
 export class ApiTransportError extends Error {
   /**
@@ -14,7 +16,7 @@ export class ApiTransportError extends Error {
 export interface ApiRequestOptions {
   /** Сигнал отмены запроса. */
   signal?: AbortSignal
-  /** Условия отправки учётных данных. */
+  /** Режим отправки учётных данных. По умолчанию — omit. */
   credentials?: 'omit' | 'same-origin' | 'include'
 }
 
@@ -36,7 +38,7 @@ export interface ApiResponse {
  * @param options Параметры запроса.
  */
 async function request(url: string, options: ApiRequestOptions = {}): Promise<ApiResponse> {
-  const { signal, credentials } = options
+  const { signal, credentials = DEFAULT_CREDENTIALS } = options
   let response: Response
 
   try {

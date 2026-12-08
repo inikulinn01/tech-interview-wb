@@ -1,12 +1,11 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
-import { getProductVideoSource } from '@/entities/wildberries-media';
+import { getProductVideoSourceQueryOptions } from '@/entities/wildberries-media';
 import { saveFile } from '@/shared/lib/save-file';
-import { Button } from '@/shared/ui/button';
 
 import { createVideoDownload } from '../lib/download-video';
-import type { VideoDownloadControlsProps } from '../types';
 
 const downloadVideo = createVideoDownload(saveFile);
 
@@ -20,10 +19,11 @@ function abortActiveDownload(activeDownload: RefObject<AbortController | null>) 
 }
 
 /**
- * Запускает скачивание видео, отменяет его и позволяет повторить при ошибке.
- * @param props Артикул для поиска источника видео.
+ * Управляет скачиванием видео, отменой и состоянием операции.
+ * @param article Артикул для поиска источника видео.
  */
-export function VideoDownloadControls({ article }: VideoDownloadControlsProps) {
+export function useDownloadProductVideo(article: string) {
+  const queryClient = useQueryClient();
   const activeDownload = useRef<AbortController | null>(null);
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState<string>();
@@ -46,7 +46,7 @@ export function VideoDownloadControls({ article }: VideoDownloadControlsProps) {
     setError(undefined);
 
     try {
-      const source = await getProductVideoSource(article, controller.signal);
+      const source = await queryClient.query(getProductVideoSourceQueryOptions(article));
       controller.signal.throwIfAborted();
       if (!source) {
         setError('Видео карточки больше недоступно.');
@@ -66,15 +66,5 @@ export function VideoDownloadControls({ article }: VideoDownloadControlsProps) {
     }
   }
 
-  return (
-    <div className="grid gap-2">
-      {error && <p role="alert">{error}</p>}
-      <div className="flex flex-wrap gap-2">
-        <Button busy={downloading} disabled={downloading} onClick={() => { void startDownload(); }}>
-          {downloading ? 'Скачиваем видео…' : error ? 'Повторить скачивание видео' : 'Скачать видео'}
-        </Button>
-        {downloading && <Button onClick={cancelDownload}>Отменить скачивание видео</Button>}
-      </div>
-    </div>
-  );
+  return { startDownload, cancelDownload, downloading, error };
 }

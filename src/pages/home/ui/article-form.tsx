@@ -55,7 +55,7 @@ export function ArticleForm({ onLoaded }: ArticleFormProps) {
     setLoading(true);
 
     try {
-      const media = await queryClient.fetchQuery(request);
+      const media = await queryClient.query(request);
       if (activeRequest.current === request) onLoaded(normalizedArticle, media);
     } catch (cause) {
       if (activeRequest.current === request) {

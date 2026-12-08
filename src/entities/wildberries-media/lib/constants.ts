@@ -36,3 +36,6 @@ export const HLS_HEADER = '#EXTM3U';
 
 /** Варианты HLS от высокого качества к низкому. */
 export const VIDEO_QUALITIES = ['2160p', '1440p', '1080p', '720p', '480p', '360p'] as const;
+
+/** Время переиспользования найденного источника видео в миллисекундах. */
+export const PRODUCT_VIDEO_SOURCE_STALE_TIME_MS = 30_000;

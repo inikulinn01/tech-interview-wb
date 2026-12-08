@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
 import { PhotoZipDownload } from '@/features/download-product-photos';
+import { VideoDownloadControls } from '@/features/download-product-video';
 import { Checkbox } from '@/shared/ui/checkbox';
 
 import type { MediaGalleryProps } from '../types';
 import { MediaGalleryItem } from './media-gallery-item';
-import { VideoDownloadControls } from './video-download-controls';
 
 /**
  * Показывает фотографии и управляет выбором внутри карточки.

@@ -47,9 +47,3 @@ export interface MediaGalleryItemProps {
   /** Меняет состояние выбора фотографии. */
   onChange: (checked: boolean) => void;
 }
-
-/** Свойства управления скачиванием видео. */
-export interface VideoDownloadControlsProps {
-  /** Артикул открытой карточки. */
-  article: string;
-}

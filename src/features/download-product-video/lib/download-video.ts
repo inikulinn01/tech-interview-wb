@@ -1,11 +1,4 @@
-/** Источник видео: готовый MP4 или HLS-плейлист выбранного качества. */
-export type VideoDownloadSource = {
-  format: 'mp4' | 'hls';
-  url: string;
-};
-
-/** Передаёт готовый файл браузеру для сохранения под указанным именем. */
-type SaveVideoFile = (file: Blob, filename: string) => void;
+import type { SaveVideoFile, VideoDownloadSource } from '../model/types';
 
 /**
  * Создаёт обработчик скачивания MP4 и переиспользует активную загрузку для того же артикула.

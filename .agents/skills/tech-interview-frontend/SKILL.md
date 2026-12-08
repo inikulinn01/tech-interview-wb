@@ -1,0 +1,14 @@
+---
+name: tech-interview-frontend
+description: Develop and review the Tech Interview WB frontend. Use for routes, UI, reusable UI kit components, server data, and FSD boundaries in this project.
+---
+
+# Tech Interview WB
+
+- Keep routing, application providers, and global Tailwind styles in `src/app`. Put screen-specific UI in the corresponding `src/pages` slice.
+- Import across FSD layers downward through public APIs (`index.ts`). Use `@/` for imports across layers. Keep single-screen business logic in the page and add domain layers as responsibilities emerge.
+- Define each React component in its own file. Keep each component file at 300 lines or fewer. Split larger components into focused components in separate files.
+- Use Ant Design (`antd`) as the UI kit and Tailwind CSS for page layout. Always use Ant Design components through wrapper components in `src/shared/ui`, including the first use. Check for an existing wrapper before adding one.
+- Keep imports of Ant Design components and their types inside the wrappers. Export project-owned components and prop types through each wrapper’s `index.ts`. Define only the props consumers need so the UI library can be replaced inside the wrapper. Keep business behavior in the consuming slice and give shared components accessible defaults.
+- Use the app-wide TanStack Query provider for server state. Define domain API requests, query keys, and TanStack Query options and hooks in `src/entities/<entity>/api`. Expose what consumers need through the entity’s public API. Reserve `src/shared/api` for domain-independent infrastructure such as the HTTP client.
+- Run `npm run build` after changes. For routing changes, also verify navigation and direct URL entry.

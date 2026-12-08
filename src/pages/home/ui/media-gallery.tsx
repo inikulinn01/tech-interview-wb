@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { ActionButton } from '@/shared/ui/action-button'
+import { Button } from '@/shared/ui/button'
 import { Checkbox } from '@/shared/ui/checkbox'
 
 export interface MediaGalleryProps {
@@ -80,18 +80,18 @@ export function MediaGallery({
       )}
       {downloadError && <p role="alert">{downloadError}</p>}
       <div className="flex flex-wrap gap-2">
-        <ActionButton
+        <Button
           primary
           disabled={selectedIds.length === 0}
           busy={downloadingPhotos}
           onClick={() => onDownloadPhotos(selectedIds)}
         >
           Скачать фото
-        </ActionButton>
+        </Button>
         {hasVideo && (
-          <ActionButton busy={downloadingVideo} onClick={onDownloadVideo}>
+          <Button busy={downloadingVideo} onClick={onDownloadVideo}>
             Скачать видео
-          </ActionButton>
+          </Button>
         )}
       </div>
     </div>

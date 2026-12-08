@@ -1,5 +1,5 @@
-import { ActionButton } from '@/shared/ui/action-button'
-import { Modal } from '@/shared/ui/modal'
+import { Button } from '@/shared/ui/button'
+import { Dialog } from '@/shared/ui/dialog'
 import { MediaGallery } from './media-gallery'
 import type { MediaGalleryProps } from './media-gallery'
 
@@ -17,17 +17,17 @@ export interface MediaGalleryDialogProps {
 
 export function MediaGalleryDialog({ open, article, state, onClose }: MediaGalleryDialogProps) {
   return (
-    <Modal title={`Медиа товара ${article}`} open={open} onClose={onClose}>
+    <Dialog width={760} resetOnClose title={`Медиа товара ${article}`} open={open} onClose={onClose}>
       {state.status === 'loading' && (
         <p className="py-8 text-center" role="status">Загружаем медиа…</p>
       )}
       {state.status === 'error' && (
         <div className="space-y-4 py-4">
           <p role="alert">{state.message}</p>
-          {state.onRetry && <ActionButton onClick={state.onRetry}>Повторить</ActionButton>}
+          {state.onRetry && <Button onClick={state.onRetry}>Повторить</Button>}
         </div>
       )}
       {state.status === 'ready' && <MediaGallery key={article} {...state} />}
-    </Modal>
+    </Dialog>
   )
 }

@@ -3,7 +3,17 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const localPort = 3000
+
 export default defineConfig({
+  server: {
+    port: localPort,
+    strictPort: true,
+  },
+  preview: {
+    port: localPort,
+    strictPort: true,
+  },
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

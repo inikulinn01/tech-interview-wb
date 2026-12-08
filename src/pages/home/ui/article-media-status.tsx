@@ -2,9 +2,10 @@ import { MediaSourceError, useProductMedia } from '@/entities/wildberries-media'
 import { Button } from '@/shared/ui/button'
 
 import type { ArticleMediaStatusProps } from '../types'
+import { MediaGallery } from './media-gallery'
 
 /**
- * Показывает состояние запроса медиа.
+ * Показывает галерею или состояние запроса медиа.
  * @param props Артикул для запроса.
  */
 export function ArticleMediaStatus({ article }: ArticleMediaStatusProps) {
@@ -31,9 +32,9 @@ export function ArticleMediaStatus({ article }: ArticleMediaStatusProps) {
     )
   }
 
-  if (!data || data.photos.length === 0) {
+  if (!data) {
     return <p role="status">У карточки нет фотографий.</p>
   }
 
-  return <p role="status">Фотографий в карточке: {data.photos.length}.</p>
+  return <MediaGallery photos={data.photos} hasVideo={data.hasVideo} />
 }

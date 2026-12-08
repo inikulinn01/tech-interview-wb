@@ -1,3 +1,5 @@
+import type { MediaPhoto } from '@/entities/wildberries-media'
+
 /** Свойства формы артикула. */
 export interface ArticleFormProps {
   /**
@@ -11,4 +13,35 @@ export interface ArticleFormProps {
 export interface ArticleMediaStatusProps {
   /** Артикул открытой карточки. */
   article: string
+}
+
+/** Свойства диалога галереи. */
+export interface MediaGalleryDialogProps {
+  /** Открыто ли окно. */
+  open: boolean
+  /** Артикул открытой карточки. */
+  article: string | undefined
+  /** Закрывает окно. */
+  onClose: () => void
+}
+
+/** Свойства галереи карточки. */
+export interface MediaGalleryProps {
+  /** Фотографии в порядке карточки. */
+  photos: readonly Pick<MediaPhoto, 'id' | 'previewUrl'>[]
+  /** Есть ли у карточки видео. */
+  hasVideo: boolean
+  /**
+   * Скачивает выбранные фотографии.
+   * @param selectedIds Идентификаторы фото в порядке карточки.
+   */
+  onDownloadPhotos?: (selectedIds: string[]) => void
+  /** Скачивает видео карточки. */
+  onDownloadVideo?: () => void
+  /** Скачиваются ли фотографии. */
+  downloadingPhotos?: boolean
+  /** Скачивается ли видео. */
+  downloadingVideo?: boolean
+  /** Сообщение об ошибке скачивания. */
+  downloadError?: string
 }

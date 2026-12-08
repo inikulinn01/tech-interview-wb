@@ -27,6 +27,8 @@ export interface MediaGalleryDialogProps {
 
 /** Свойства галереи карточки. */
 export interface MediaGalleryProps {
+  /** Артикул открытой карточки. */
+  article: string
   /** Фотографии в порядке карточки. */
   photos: readonly Pick<MediaPhoto, 'id' | 'previewUrl'>[]
   /** Есть ли у карточки видео. */
@@ -36,12 +38,14 @@ export interface MediaGalleryProps {
    * @param selectedIds Идентификаторы фото в порядке карточки.
    */
   onDownloadPhotos?: (selectedIds: string[]) => void
-  /** Скачивает видео карточки. */
-  onDownloadVideo?: () => void
   /** Скачиваются ли фотографии. */
   downloadingPhotos?: boolean
-  /** Скачивается ли видео. */
-  downloadingVideo?: boolean
   /** Сообщение об ошибке скачивания. */
   downloadError?: string
+}
+
+/** Свойства управления скачиванием видео. */
+export interface VideoDownloadControlsProps {
+  /** Артикул открытой карточки. */
+  article: string
 }

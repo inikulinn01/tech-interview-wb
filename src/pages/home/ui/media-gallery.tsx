@@ -5,6 +5,7 @@ import { Checkbox } from '@/shared/ui/checkbox'
 
 import type { MediaGalleryProps } from '../types'
 import { MediaGalleryItem } from './media-gallery-item'
+import { VideoDownloadControls } from './video-download-controls'
 
 /**
  * Показывает фотографии и управляет выбором внутри карточки.
@@ -12,11 +13,10 @@ import { MediaGalleryItem } from './media-gallery-item'
  */
 export function MediaGallery({
   photos,
+  article,
   hasVideo,
   onDownloadPhotos,
-  onDownloadVideo,
   downloadingPhotos,
-  downloadingVideo,
   downloadError,
 }: MediaGalleryProps) {
   const [excludedIds, setExcludedIds] = useState<Set<string>>(() => new Set())
@@ -69,25 +69,19 @@ export function MediaGallery({
         </>
       )}
       {downloadError && <p role="alert">{downloadError}</p>}
-      {(onDownloadPhotos || (hasVideo && onDownloadVideo)) && (
-        <div className="flex flex-wrap gap-2">
-          {onDownloadPhotos && (
-            <Button
-              primary
-              disabled={selectedIds.length === 0}
-              busy={downloadingPhotos}
-              onClick={() => onDownloadPhotos(selectedIds)}
-            >
-              Скачать фото
-            </Button>
-          )}
-          {hasVideo && onDownloadVideo && (
-            <Button busy={downloadingVideo} onClick={onDownloadVideo}>
-              Скачать видео
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="flex flex-wrap gap-2">
+        {onDownloadPhotos && (
+          <Button
+            primary
+            disabled={selectedIds.length === 0}
+            busy={downloadingPhotos}
+            onClick={() => onDownloadPhotos(selectedIds)}
+          >
+            Скачать фото
+          </Button>
+        )}
+        {hasVideo && <VideoDownloadControls article={article} />}
+      </div>
     </div>
   )
 }

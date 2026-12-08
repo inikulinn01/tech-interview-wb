@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
 
 import { getProductVideoSource } from '@/entities/wildberries-media';
 import { saveFile } from '@/shared/lib/save-file';
@@ -10,6 +11,15 @@ import type { VideoDownloadControlsProps } from '../types';
 const downloadVideo = createVideoDownload(saveFile);
 
 /**
+ * Отменяет текущую загрузку и очищает ссылку на контроллер.
+ * @param activeDownload Ссылка на контроллер активной загрузки.
+ */
+function abortActiveDownload(activeDownload: RefObject<AbortController | null>) {
+  activeDownload.current?.abort();
+  activeDownload.current = null;
+}
+
+/**
  * Запускает скачивание видео, отменяет его и позволяет повторить при ошибке.
  * @param props Артикул для поиска источника видео.
  */
@@ -18,15 +28,11 @@ export function VideoDownloadControls({ article }: VideoDownloadControlsProps) {
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState<string>();
 
-  useEffect(() => () => {
-    activeDownload.current?.abort();
-    activeDownload.current = null;
-  }, []);
+  useEffect(() => () => abortActiveDownload(activeDownload), []);
 
   /** Останавливает текущую загрузку и восстанавливает кнопку скачивания. */
   function cancelDownload() {
-    activeDownload.current?.abort();
-    activeDownload.current = null;
+    abortActiveDownload(activeDownload);
     setDownloading(false);
   }
 

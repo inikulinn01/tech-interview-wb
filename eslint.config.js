@@ -10,6 +10,7 @@ export default defineConfig([
     files: ['**/*.{js,mjs,cjs,ts,tsx}'],
     plugins: { '@stylistic': stylistic },
     rules: {
+      '@stylistic/indent': ['error', 2],
       '@stylistic/semi': ['error', 'never'],
     },
   },

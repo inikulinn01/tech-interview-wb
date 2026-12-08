@@ -1,7 +1,4 @@
-import type { ProductMedia } from '../types'
-
-/** Пространство ключей запросов тестовых медиа. */
-export const FIXTURE_PRODUCT_MEDIA_QUERY_KEY = 'fixture-product-media'
+import type { ProductMedia } from '../model/types'
 
 /** Задержка тестового запроса в миллисекундах. */
 export const FIXTURE_DELAY_MS = 450

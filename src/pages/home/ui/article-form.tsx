@@ -3,6 +3,7 @@ import type { SubmitEvent } from 'react'
 import { normalizeArticle } from '@/entities/wildberries-media'
 import { Button } from '@/shared/ui/button'
 import { TextInput } from '@/shared/ui/text-input'
+import { ErrorLabel } from '@/shared/ui/typography'
 
 import type { ArticleFormProps } from '../types'
 
@@ -49,10 +50,10 @@ export function ArticleForm({ onSubmit }: ArticleFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 grid gap-2">
-      <label htmlFor="article" className="font-medium">Артикул Wildberries</label>
-      <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
         <TextInput
           id="article"
+          label="Артикул Wildberries"
           value={value}
           onChange={handleChange}
           inputMode="numeric"
@@ -61,7 +62,7 @@ export function ArticleForm({ onSubmit }: ArticleFormProps) {
         />
         <Button type="submit" primary>Скачать фото</Button>
       </div>
-      {error && <p id="article-error" role="alert" className="text-sm text-red-700">{error}</p>}
+      {error && <ErrorLabel id="article-error">{error}</ErrorLabel>}
     </form>
   )
 }

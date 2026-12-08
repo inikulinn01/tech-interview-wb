@@ -2,6 +2,8 @@
 export interface TextInputProps {
   /** Идентификатор поля для метки. */
   id: string
+  /** Видимая подпись поля. */
+  label: string
   /** Текущее значение. */
   value: string
   /**

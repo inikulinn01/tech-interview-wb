@@ -31,7 +31,7 @@ export function createPhotoZipDownload({
   loadPhoto,
   saveFile = saveBrowserFile,
 }: PhotoZipOptions) {
-  let pendingDownload: { key: string; promise: Promise<void> } | undefined
+  let pendingDownload: { key: string, promise: Promise<void> } | undefined
 
   /**
    * Собирает и сохраняет ZIP, сохраняя исходные байты и позиции фото.
@@ -40,7 +40,7 @@ export function createPhotoZipDownload({
    */
   async function download(
     article: string,
-    selectedPhotos: readonly { id: string; position: number }[],
+    selectedPhotos: readonly { id: string, position: number }[],
   ) {
     const files: Record<string, Uint8Array> = {}
     for (const { id, position } of selectedPhotos) {

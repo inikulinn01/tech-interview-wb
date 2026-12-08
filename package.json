@@ -10,7 +10,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint src vite.config.ts eslint.config.js"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.6",
@@ -22,11 +23,17 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/eslint-parser": "^7.29.17",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
